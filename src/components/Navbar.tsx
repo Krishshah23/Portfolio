@@ -3,13 +3,13 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ThemeSwitch } from "./ui/ThemeToggle";
+import { RESUME_PATH } from "@/data/site";
 
 const links = [
   { label: "Work", href: "#work" },
   { label: "Experience", href: "#experience" },
-  { label: "Observations", href: "#observations" },
-  { label: "Stack", href: "#stack" },
-  { label: "Signal", href: "#signal" },
+  { label: "Notes", href: "#notes" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export default function Navbar() {
@@ -18,6 +18,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 30);
+    h();
     window.addEventListener("scroll", h, { passive: true });
     return () => window.removeEventListener("scroll", h);
   }, []);
@@ -32,37 +33,38 @@ export default function Navbar() {
   return (
     <>
       <motion.header
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-          scrolled ? "bg-bg border-b border-border" : ""
-        }`}
+        initial={{ opacity: 0, y: -8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="fixed top-3 inset-x-0 z-50 px-3 md:px-6"
       >
-        <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between h-14">
-          <a href="#" className="text-[15px] font-semibold text-text tracking-tight">
+        <div
+          className={`max-w-6xl mx-auto flex items-center justify-between h-12 pl-4 pr-2 rounded-full border transition-all duration-300 ${
+            scrolled || open
+              ? "bg-bg-elevated/80 backdrop-blur-md border-border shadow-[0_8px_24px_-16px_rgba(0,0,0,0.35)]"
+              : "bg-transparent border-transparent"
+          }`}
+        >
+          <a href="#" className="flex items-center gap-2 text-[14px] font-semibold text-text tracking-tight">
+            <span className="w-6 h-6 rounded-full bg-accent text-on-accent text-[11px] font-bold flex items-center justify-center" aria-hidden>
+              K
+            </span>
             Krish Shah
           </a>
 
-          <nav className="hidden md:flex items-center gap-1">
+          <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5">
             {links.map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                className="px-3 py-1.5 text-[13px] text-text-secondary hover:text-text transition-colors"
-              >
+              <a key={l.label} href={l.href}
+                className="px-3 py-1.5 rounded-full text-[13px] text-text-secondary hover:text-text hover:bg-bg-hover transition-colors">
                 {l.label}
               </a>
             ))}
-            <a
-              href="/Krish_Shah_Resume.pdf"
-              download
-              className="ml-3 px-3.5 py-1.5 text-[12px] font-medium text-white bg-accent rounded-md hover:bg-accent/90 transition-colors"
-            >
+            <span className="mx-2 h-4 w-px bg-border" aria-hidden />
+            <ThemeSwitch />
+            <a href={RESUME_PATH} download
+              className="ml-2 px-4 py-1.5 text-[12px] font-medium text-on-accent bg-accent rounded-full hover:opacity-90 transition-opacity">
               Résumé
             </a>
-            <span className="mx-2 h-4 w-px bg-border" />
-            <ThemeSwitch />
           </nav>
 
           <div className="flex md:hidden items-center gap-2">
@@ -72,7 +74,7 @@ export default function Navbar() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative z-50 p-1.5 text-text-secondary text-[13px] cursor-pointer"
+              className="relative z-50 px-3 py-1.5 rounded-full border border-border text-text-secondary text-[13px] cursor-pointer"
             >
               {open ? "Close" : "Menu"}
             </button>
@@ -97,21 +99,21 @@ export default function Navbar() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: i * 0.05 + 0.1 }}
-                className="text-lg text-text"
+                className="text-2xl font-semibold tracking-tight text-text"
               >
                 {l.label}
               </motion.a>
             ))}
             <motion.a
-              href="/Krish_Shah_Resume.pdf"
+              href={RESUME_PATH}
               download
               onClick={() => setOpen(false)}
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.35 }}
-              className="mt-2 px-5 py-2.5 text-[13px] font-medium text-white bg-accent rounded-md"
+              className="mt-2 px-6 py-3 text-[14px] font-medium text-on-accent bg-accent rounded-full"
             >
-              Download Résumé
+              Download résumé
             </motion.a>
           </motion.div>
         )}

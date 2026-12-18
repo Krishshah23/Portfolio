@@ -54,7 +54,7 @@ export default function Lightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${s.label} screenshot`}
-      className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 md:p-8 cursor-pointer"
+      className="fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-4 md:p-8 cursor-pointer"
       onClick={onClose}
     >
       <motion.div
@@ -109,20 +109,4 @@ export default function Lightbox({
       </motion.div>
     </motion.div>
   );
-}
-
-/** Props that make a non-button element behave like a button for keyboard users. */
-export function clickable(onActivate: () => void, label: string) {
-  return {
-    role: "button" as const,
-    tabIndex: 0,
-    "aria-label": label,
-    onClick: onActivate,
-    onKeyDown: (e: React.KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        onActivate();
-      }
-    },
-  };
 }

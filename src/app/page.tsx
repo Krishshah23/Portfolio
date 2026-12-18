@@ -1,27 +1,24 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import PathPilotShowcase from "@/components/PathPilotShowcase";
-import ProjectsSection from "@/components/ProjectsSection";
-import FreelanceExperience from "@/components/FreelanceExperience";
-import Observations from "@/components/Observations";
-import EngineeringDNA from "@/components/EngineeringDNA";
-import Signal from "@/components/Signal";
+import Work from "@/components/Work";
+import About from "@/components/About";
+import Notes from "@/components/Notes";
+import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
+import { StatusProvider } from "@/components/StatusProvider";
 
 export default function Home() {
   return (
-    <>
+    <StatusProvider>
       <Navbar />
       <main>
         <Hero />
-        <PathPilotShowcase />
-        <ProjectsSection />
-        <FreelanceExperience />
-        <Observations />
-        <EngineeringDNA />
-        <Signal />
+        <Work />
+        <About />
+        <Notes />
+        <Contact />
       </main>
       <Footer />
-    </>
+    </StatusProvider>
   );
 }

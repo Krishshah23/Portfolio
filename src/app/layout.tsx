@@ -7,13 +7,13 @@ import "./globals.css";
 const SITE_URL = "https://www.kreesh.me";
 const TITLE = "Krish Shah · CS Student & Full-Stack Developer";
 const SHORT_DESC =
-  "Full-stack and applied ML projects: PathPilot AI, BrainBrew, and Crictalx. Open to software development internships.";
+  "Full-stack and applied ML projects: PathPilot AI, Sudoku Together, BrainBrew, Intervyuh and Crictalx. Open to software development internships.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description:
-    "B.Tech Computer Science student focused on full-stack development and applied machine learning. Built PathPilot AI, BrainBrew, and Crictalx, and delivered 30+ freelance projects. Seeking a software development internship.",
+    "B.Tech Computer Science student focused on full-stack development and applied machine learning. Built PathPilot AI, Sudoku Together, BrainBrew, Intervyuh and Crictalx, and delivered 30+ freelance projects. Seeking a software development internship.",
   keywords: [
     "Krish Shah",
     "computer science student",

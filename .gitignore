@@ -43,3 +43,6 @@ next-env.d.ts
 # IDE / AI tooling
 .claude/
 
+
+# Playwright MCP scratch output
+/.playwright-mcp
