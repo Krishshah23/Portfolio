@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Krish Shah · Computer Science Student & Freelance Developer";
+export const alt = "Krish Shah · Computer Science Student & Full-Stack Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -25,7 +25,7 @@ export default async function Image() {
             fontWeight: 600,
           }}
         >
-          Computer Science Student · Freelance Developer
+          Computer Science Student · Full-Stack Developer
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
@@ -48,7 +48,7 @@ export default async function Image() {
               maxWidth: 820,
             }}
           >
-            Building real products like PathPilot AI, Crictalx, and BrainBrew, while freelancing for CS students along the way.
+            Building real products like PathPilot AI, BrainBrew, and Crictalx. Open to software development internships.
           </div>
         </div>
 

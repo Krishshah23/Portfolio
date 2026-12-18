@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 
 const systems = [
   { name: "pathpilot.kreesh.me", href: "https://pathpilot.kreesh.me" },
@@ -10,7 +11,70 @@ const systems = [
   { name: "spicegarden.kreesh.me", href: "https://spicegarden.kreesh.me" },
 ];
 
+type Status = "checking" | "waking" | "up" | "down";
+
+const SLOW_AFTER_MS = 3000; // free-tier hosts that are asleep take ~30s to answer
+const GIVE_UP_AFTER_MS = 120000; // Crictalx's cold start was measured at ~72s
+
+/**
+ * Pings each live system once on load. Requests are `no-cors`, so we only learn
+ * whether the host answered — which is all we need. A side effect is that sleeping
+ * free-tier apps start waking up before the visitor clicks through.
+ */
+function useSystemStatus() {
+  const [status, setStatus] = useState<Record<string, Status>>(() =>
+    Object.fromEntries(systems.map((s) => [s.href, "checking" as Status]))
+  );
+
+  useEffect(() => {
+    let cancelled = false;
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const controllers: AbortController[] = [];
+    const set = (href: string, next: Status, onlyIf?: Status) => {
+      if (cancelled) return;
+      setStatus((prev) => (onlyIf && prev[href] !== onlyIf ? prev : { ...prev, [href]: next }));
+    };
+
+    for (const { href } of systems) {
+      const ctrl = new AbortController();
+      controllers.push(ctrl);
+      timers.push(setTimeout(() => set(href, "waking", "checking"), SLOW_AFTER_MS));
+      timers.push(setTimeout(() => ctrl.abort(), GIVE_UP_AFTER_MS));
+      fetch(href, { mode: "no-cors", cache: "no-store", signal: ctrl.signal })
+        .then(() => set(href, "up"))
+        .catch(() => set(href, "down"));
+    }
+
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      controllers.forEach((c) => c.abort());
+    };
+  }, []);
+
+  return status;
+}
+
+const dot: Record<Status, string> = {
+  checking: "bg-text-muted",
+  waking: "bg-amber-500 animate-pulse",
+  up: "bg-success",
+  down: "bg-red-500",
+};
+
+const hint: Record<Status, string | null> = {
+  checking: null,
+  waking: "waking up…",
+  up: null,
+  down: "offline",
+};
+
 export default function Hero() {
+  const status = useSystemStatus();
+  const values = Object.values(status);
+  const online = values.filter((v) => v === "up").length;
+  const settled = values.every((v) => v === "up" || v === "down");
+
   return (
     <section className="min-h-screen flex flex-col justify-center pt-24 pb-16">
       <div className="max-w-6xl mx-auto px-5 md:px-8 w-full">
@@ -23,7 +87,7 @@ export default function Hero() {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-[13px] font-medium text-accent mb-5"
             >
-              Computer Science Student · Freelance Developer
+              Computer Science Student · Full-Stack Developer
             </motion.p>
 
             <motion.h1
@@ -57,13 +121,16 @@ export default function Hero() {
             >
               <p className="text-[17px] text-text-secondary leading-[1.7]">
                 I&apos;m a third-year CS student, though most of what I actually know came from
-                building outside of class rather than in it. Over the past year and a half I&apos;ve
-                shipped several full products on my own, including a fantasy cricket platform, a gamified
-                study app, and most recently an AI career-readiness tool, while freelancing for
-                other CS students who needed real software built. I like sitting with a few
-                problems long enough to actually understand them: mostly{" "}
+                building outside of class rather than in it. In 2026 I shipped several full products
+                on my own, including a gamified study app, a fantasy cricket platform, and an AI
+                career-readiness tool, after delivering 30+ freelance projects for other CS students
+                who needed real software built. I like sitting with a few problems long enough to
+                actually understand them: mostly{" "}
                 <span className="text-text font-medium">how people use a product</span>, and{" "}
                 <span className="text-text font-medium">how the system underneath holds up</span> once they do.
+              </p>
+              <p className="text-[15px] text-text mt-4">
+                Currently looking for a <span className="font-medium text-accent">software development internship</span>.
               </p>
             </motion.div>
 
@@ -107,10 +174,14 @@ export default function Hero() {
                 <span className="text-[12px] font-medium text-text-muted uppercase tracking-wider">
                   Live Systems
                 </span>
-                <span className="text-[12px] text-text-muted">{systems.length}/{systems.length} online</span>
+                <span className="text-[12px] text-text-muted" aria-live="polite">
+                  {settled || online > 0 ? `${online}/${systems.length} online` : "checking…"}
+                </span>
               </div>
               <div className="p-2">
-                {systems.map((s) => (
+                {systems.map((s) => {
+                  const st = status[s.href];
+                  return (
                   <a
                     key={s.name}
                     href={s.href}
@@ -119,16 +190,18 @@ export default function Hero() {
                     className="flex items-center justify-between px-3 py-3 rounded-md hover:bg-bg-hover transition-colors group"
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" />
+                      <span className={`w-1.5 h-1.5 rounded-full shrink-0 ${dot[st]}`} aria-hidden />
                       <span className="text-[13px] text-text truncate group-hover:text-accent transition-colors">
                         {s.name}
                       </span>
+                      {hint[st] && <span className="text-[11px] text-text-muted shrink-0">{hint[st]}</span>}
                     </div>
                     <span className="text-[13px] text-text-muted group-hover:text-accent transition-colors shrink-0 ml-2">
                       →
                     </span>
                   </a>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </motion.div>

@@ -14,9 +14,9 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
-        <FreelanceExperience />
         <PathPilotShowcase />
         <ProjectsSection />
+        <FreelanceExperience />
         <Observations />
         <EngineeringDNA />
         <Signal />

@@ -4,7 +4,7 @@ import SR from "./ui/ScrollReveal";
 
 const stats = [
   { label: "Projects delivered", value: "30+" },
-  { label: "Duration", value: "1.3+ yrs" },
+  { label: "Duration", value: "1.2 yrs" },
   { label: "Clients", value: "Int'l CS students" },
   { label: "Mode", value: "Remote" },
 ];
@@ -13,11 +13,11 @@ const domains = ["Java", "Python", "Databases", "Web Technologies"];
 
 export default function FreelanceExperience() {
   return (
-    <section id="work" className="py-24 md:py-32">
+    <section id="experience" className="py-24 md:py-32">
       <div className="max-w-6xl mx-auto px-5 md:px-8">
         <SR>
           <div className="flex items-center gap-3 mb-3">
-            <span className="text-[12px] font-medium text-text-muted uppercase tracking-[0.1em]">Ongoing Work</span>
+            <span className="text-[12px] font-medium text-text-muted uppercase tracking-[0.1em]">Experience</span>
             <span className="h-px flex-1 bg-border" />
           </div>
         </SR>
@@ -29,7 +29,7 @@ export default function FreelanceExperience() {
                 Freelance Software Development
               </h2>
               <p className="text-[14px] text-text-secondary mt-2">
-                Self-employed · Remote · May 2025 to Present
+                Self-employed · Remote · May 2025 to Jul 2026
               </p>
             </div>
           </div>
@@ -50,12 +50,13 @@ export default function FreelanceExperience() {
         <SR delay={0.1}>
           <div className="max-w-3xl mb-8">
             <p className="text-[16px] text-text-secondary leading-[1.75]">
-              For the past year and a half, I&apos;ve been building software independently for
-              international Computer Science students on real projects with real deadlines,
-              not one-off gigs. It runs alongside my own products, not instead of them: the same
-              habits that go into shipping PathPilot AI or Crictalx carry over here, just applied
-              to someone else&apos;s problem instead of my own. Over 30 projects in, it&apos;s
-              become a steady, ongoing part of how I work.
+              From May 2025 to July 2026, I built software independently for international
+              Computer Science students: real projects with real deadlines, not one-off gigs. I
+              delivered 30+ projects across Java, Python, databases, and web technologies, handling
+              everything from building and debugging to deployment and end-to-end client
+              communication. It ran alongside my own products, not instead of them: the same habits
+              that went into shipping PathPilot AI or Crictalx carried over, just applied to someone
+              else&apos;s problem instead of my own.
             </p>
           </div>
         </SR>

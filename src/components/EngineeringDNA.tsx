@@ -18,13 +18,13 @@ const problems = [
   "Figuring out what actually drives engagement versus what just looks like it should: confidence scoring beat badges in BrainBrew",
 ];
 
+const certifications = [
+  { issuer: "IBM · Coursera", name: "Exploratory Data Analysis for Machine Learning" },
+  { issuer: "University of Pennsylvania", name: "Inheritance and Data Structures in Java" },
+  { issuer: "IBM · Coursera", name: "Introduction to HTML, CSS & JavaScript" },
+];
+
 const workbench = [
-  {
-    name: "PathPilot AI Hardening",
-    status: "active",
-    desc: "Security hardening, test coverage, and architecture cleanup post-v2.1",
-    progress: 70,
-  },
   {
     name: "DSA",
     status: "learning",
@@ -148,6 +148,21 @@ export default function EngineeringDNA() {
                     </span>
                   ))}
                 </div>
+              </div>
+            ))}
+          </div>
+        </SR>
+
+        {/* Certifications — synced with resume */}
+        <SR delay={0.1}>
+          <h3 className="text-[12px] font-medium text-text-muted uppercase tracking-wider mt-12 mb-5">
+            Certifications
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {certifications.map((c) => (
+              <div key={c.name} className="panel p-4">
+                <div className="text-[11px] text-text-muted uppercase tracking-wider mb-1">{c.issuer}</div>
+                <div className="text-[13px] font-medium text-text leading-[1.5]">{c.name}</div>
               </div>
             ))}
           </div>

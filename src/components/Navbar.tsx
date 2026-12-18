@@ -6,6 +6,7 @@ import { ThemeSwitch } from "./ui/ThemeToggle";
 
 const links = [
   { label: "Work", href: "#work" },
+  { label: "Experience", href: "#experience" },
   { label: "Observations", href: "#observations" },
   { label: "Stack", href: "#stack" },
   { label: "Signal", href: "#signal" },
@@ -17,9 +18,16 @@ export default function Navbar() {
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 30);
-    window.addEventListener("scroll", h);
+    window.addEventListener("scroll", h, { passive: true });
     return () => window.removeEventListener("scroll", h);
   }, []);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
     <>
@@ -61,7 +69,10 @@ export default function Navbar() {
             <ThemeSwitch />
             <button
               onClick={() => setOpen(!open)}
-              className="p-1.5 text-text-secondary text-[13px] cursor-pointer"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="relative z-50 p-1.5 text-text-secondary text-[13px] cursor-pointer"
             >
               {open ? "Close" : "Menu"}
             </button>
@@ -72,6 +83,7 @@ export default function Navbar() {
       <AnimatePresence>
         {open && (
           <motion.div
+            id="mobile-menu"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

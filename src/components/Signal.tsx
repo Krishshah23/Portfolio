@@ -17,8 +17,10 @@ const channels = [
 ];
 
 const currently = [
+  { label: "Seeking", value: "Software Development Internship" },
+  { label: "Studying", value: "B.Tech in Computer Science, LJ Institute of Engineering and Technology (2024–2028)" },
+  { label: "Focus", value: "Full-stack development and applied machine learning" },
   { label: "Reading", value: "\"Designing Data-Intensive Applications\"" },
-  { label: "Building", value: "PathPilot AI (security hardening, testing, architecture cleanup)" },
   { label: "Exploring", value: "Data Structures & Algorithms" },
   { label: "Thinking", value: "Why streak mechanics create stronger retention than rewards" },
   { label: "Also", value: "Playing chess in whatever time is left over" },
@@ -99,7 +101,7 @@ export default function Signal() {
                 Say something
               </h2>
               <p className="text-[13px] text-text-muted mb-5">
-                Project ideas, opportunities, or just a chat about what you&apos;re building.
+                Internship opportunities, project ideas, or just a chat about what you&apos;re building.
               </p>
               <form onSubmit={send} className="space-y-2.5">
                 <input

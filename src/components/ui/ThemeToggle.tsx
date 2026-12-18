@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, createContext, useContext, type ReactNode } from "react";
+import { useSyncExternalStore, createContext, useContext, type ReactNode } from "react";
 
 type Theme = "light" | "dark";
 
@@ -13,24 +13,40 @@ export function useTheme() {
   return useContext(ThemeCtx);
 }
 
-function readInitialTheme(): Theme {
-  if (typeof document === "undefined") return "light";
+/*
+ * The source of truth is the `data-theme` attribute on <html>, which the inline
+ * script in layout.tsx sets from localStorage before React loads. Reading it via
+ * useSyncExternalStore makes hydration use the server snapshot ("light") first and
+ * only then switch to the real theme, so server and client HTML always match.
+ */
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  return () => observer.disconnect();
+}
+
+function getSnapshot(): Theme {
   return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
 }
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>(readInitialTheme);
+function getServerSnapshot(): Theme {
+  return "light";
+}
 
-  useEffect(() => {
-    if (theme === "dark") {
+export function ThemeProvider({ children }: { children: ReactNode }) {
+  const theme = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
+  const toggle = () => {
+    const next: Theme = getSnapshot() === "light" ? "dark" : "light";
+    if (next === "dark") {
       document.documentElement.setAttribute("data-theme", "dark");
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    localStorage.setItem("portfolio-theme", theme);
-  }, [theme]);
-
-  const toggle = () => setTheme((t) => (t === "light" ? "dark" : "light"));
+    try {
+      localStorage.setItem("portfolio-theme", next);
+    } catch {}
+  };
 
   return (
     <ThemeCtx.Provider value={{ theme, toggle }}>
@@ -62,9 +78,9 @@ export function ThemeSwitch() {
   return (
     <button
       onClick={toggle}
-      suppressHydrationWarning
       className="flex items-center justify-center w-7 h-7 rounded-md text-text-muted hover:text-text border border-border hover:border-border-hover transition-all cursor-pointer"
       title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
     >
       {theme === "light" ? <MoonIcon /> : <SunIcon />}
     </button>

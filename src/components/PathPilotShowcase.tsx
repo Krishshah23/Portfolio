@@ -4,10 +4,11 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 import SR from "./ui/ScrollReveal";
+import Lightbox, { clickable } from "./ui/Lightbox";
 
 const features = [
   { label: "Path Score", detail: "Single 0-100 readiness score across 5 weighted factors" },
-  { label: "Resume Analyzer", detail: "ATS and structure scoring with red-flag detection" },
+  { label: "Resume Analyzer", detail: "ATS prediction, salary estimate, and role recommendations, each explained" },
   { label: "Skill Gap Analysis", detail: "Compares current profile against target role requirements" },
   { label: "Growth Roadmap", detail: "Personalized weekly tasks generated for measurable progress" },
   { label: "Live Jobs", detail: "Market listings with cache-backed fetch and opportunity tracking" },
@@ -61,9 +62,9 @@ const heroShots = [
 
 /* Deploy timeline milestones */
 const timeline = [
-  { version: "v0.1", date: "Jan 2026", title: "Problem framing", desc: "Defined student career-readiness gaps and outlined a single-score product experience.", lesson: "A strong UX problem statement makes technical complexity worth it." },
-  { version: "v0.4", date: "Mar 2026", title: "Core web platform", desc: "Built React + Node app with auth, onboarding, resume upload, and dashboard skeleton.", lesson: "Stable API contracts early reduced frontend churn later." },
-  { version: "v0.7", date: "May 2026", title: "AI + ML integration", desc: "Added Django microservice, readiness prediction pipeline, and explainability via SHAP.", lesson: "Separating AI inference from app logic made iteration much faster." },
+  { version: "v0.1", date: "Jun 2026", title: "Problem framing", desc: "Defined student career-readiness gaps and outlined a single-score product experience.", lesson: "A strong UX problem statement makes technical complexity worth it." },
+  { version: "v0.4", date: "Jun 2026", title: "Core web platform", desc: "Built React + Node app with OAuth login, onboarding, input validation, resume upload, and dashboard skeleton.", lesson: "Stable API contracts early reduced frontend churn later." },
+  { version: "v0.7", date: "Jul 2026", title: "AI + ML integration", desc: "Added Django microservice, readiness prediction pipeline, and explainability via SHAP.", lesson: "Separating AI inference from app logic made iteration much faster." },
   { version: "v1.0", date: "Jul 31, 2026", title: "Capstone release", desc: "Shipped complete multi-service build with Path Score, roadmap, jobs, interview coach, and resume builder.", lesson: "Production-grade architecture matters even in student products." },
   { version: "v2.0", date: "Aug 2026", title: "UI renovation + storage migration", desc: "Redesigned core UI and migrated file storage from ephemeral disk to MongoDB GridFS, an architectural change rather than just a visual refresh.", lesson: "Ephemeral disk storage works fine until a redeploy wipes it. Persistent storage should be the default, not the upgrade." },
   { version: "v2.1", date: "Aug 17, 2026", title: "Security hardening", desc: "Added Helmet and rate limiting to the API layer, plus a 51-test Jest suite covering core service logic.", lesson: "Test coverage and hardening aren't a phase after launch; they're what makes launch trustworthy." },
@@ -81,39 +82,6 @@ const decisions = [
   },
 ];
 
-/* Lightbox */
-function Lightbox({ items, index, onClose }: { items: typeof heroShots; index: number; onClose: () => void }) {
-  const [idx, setIdx] = useState(index);
-
-  const s = items[idx];
-  return (
-    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-      className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 md:p-8 cursor-pointer"
-      onClick={onClose}>
-      <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }} key={idx}
-        className="relative max-w-5xl w-full" onClick={(e) => e.stopPropagation()}>
-        <Image src={s.src} alt={s.label} width={1400} height={900}
-          className="w-full h-auto max-h-[80vh] object-contain rounded-lg" />
-        <div className="mt-3 flex items-center justify-between">
-          <span className="text-[13px] text-white/80">{s.label}</span>
-          <div className="flex items-center gap-4">
-            <span className="text-[12px] text-white/50">{idx + 1}/{items.length}</span>
-            <button onClick={onClose} className="text-[12px] text-white/70 hover:text-white cursor-pointer">Close</button>
-          </div>
-        </div>
-        <button onClick={(e) => { e.stopPropagation(); setIdx((i) => (i - 1 + items.length) % items.length); }}
-          className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors">
-          ‹
-        </button>
-        <button onClick={(e) => { e.stopPropagation(); setIdx((i) => (i + 1) % items.length); }}
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors">
-          ›
-        </button>
-      </motion.div>
-    </motion.div>
-  );
-}
-
 export default function PathPilotShowcase() {
   const [lbIdx, setLbIdx] = useState<number | null>(null);
   const [expandedMilestone, setExpandedMilestone] = useState<number | null>(null);
@@ -124,7 +92,7 @@ export default function PathPilotShowcase() {
         {lbIdx !== null && <Lightbox items={heroShots} index={lbIdx} onClose={() => setLbIdx(null)} />}
       </AnimatePresence>
 
-      <section className="py-24 md:py-32">
+      <section id="work" className="py-24 md:py-32">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SR>
             <div className="flex items-center gap-3 mb-3">
@@ -151,7 +119,7 @@ export default function PathPilotShowcase() {
                 { label: "Users", value: "100+" },
                 { label: "Resumes Analyzed", value: "100+" },
                 { label: "Commits", value: "120+" },
-                { label: "Build", value: "30+ days" },
+                { label: "Timeline", value: "Jun–Aug 2026" },
                 { label: "Architecture", value: "3 services" },
               ].map(m => (
                 <div key={m.label}>
@@ -207,7 +175,7 @@ export default function PathPilotShowcase() {
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5 }}
               className="panel overflow-hidden cursor-pointer group mb-3"
-              onClick={() => setLbIdx(0)}
+              {...clickable(() => setLbIdx(0), `Expand ${heroShots[0].label} screenshot`)}
             >
               <div className="relative aspect-[16/9] overflow-hidden bg-bg-panel">
                 <Image src={heroShots[0].src} alt={heroShots[0].label} fill className="object-contain group-hover:scale-[1.01] transition-transform duration-500" sizes="100vw" />
@@ -228,7 +196,7 @@ export default function PathPilotShowcase() {
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ delay: 0.06 * i, duration: 0.5 }}
                   className="panel overflow-hidden cursor-pointer group"
-                  onClick={() => setLbIdx(i + 1)}
+                  {...clickable(() => setLbIdx(i + 1), `Expand ${s.label} screenshot`)}
                 >
                   <div className="relative aspect-[16/10] overflow-hidden bg-bg-panel">
                     <Image src={s.src} alt={s.label} fill className="object-contain group-hover:scale-[1.02] transition-transform duration-500" sizes="33vw" />
@@ -264,6 +232,7 @@ export default function PathPilotShowcase() {
                       >
                         <button
                           onClick={() => setExpandedMilestone(isExpanded ? null : i)}
+                          aria-expanded={isExpanded}
                           className="w-full text-left group cursor-pointer"
                         >
                           <div className="flex items-start gap-4 p-3 rounded-md hover:bg-bg-elevated transition-colors">

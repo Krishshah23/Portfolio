@@ -1,14 +1,16 @@
 "use client";
 
-import { motion, AnimatePresence } from "framer-motion";
+import { AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
 import SR from "./ui/ScrollReveal";
+import Lightbox, { clickable, type Shot } from "./ui/Lightbox";
 
 /* ── BrainBrew gets medium depth — it has real users ── */
 const brainbrew = {
   name: "BrainBrew",
   tagline: "Multiplayer Gamified Learning Platform",
+  period: "Jan – Mar 2026",
   url: "https://brainbrew.kreesh.me",
   stats: [
     { label: "Users (48h)", value: "260+" },
@@ -16,7 +18,7 @@ const brainbrew = {
     { label: "Battle Mode", value: "Live" },
   ],
   description:
-    "Multiplayer quiz ecosystem with real-time quiz battles, XP progression, and performance analytics. Built to make studying competitive and addictive.",
+    "Multiplayer quiz platform with real-time quiz battles, XP progression, adaptive learning, and analytics dashboards with topic-wise performance insights. Built to make studying competitive and addictive.",
   insight:
     "260+ users in 48 hours. First time building real-time multiplayer state management. The matchmaking logic was rewritten three times.",
   tech: ["Flask", "SQLite", "Real-time State", "JSON APIs"],
@@ -38,10 +40,12 @@ const brainbrew = {
 const secondary = [
   {
     name: "Crictalx",
-    desc: "Fantasy cricket prediction and engagement product featuring poll generation, scoring systems, leaderboards, and analytics loops.",
+    tagline: "Fantasy Cricket Prediction Platform",
+    period: "Feb – Jun 2026",
+    desc: "Fantasy cricket platform with automated poll generation, prediction workflows, and secure admin controls. Confidence-based scoring, streak systems, leaderboards, and reward mechanics drive engagement.",
     lesson:
       "Predictions only felt worth making once scoring updated instantly instead of after the match ended. Moving to live scoring was a small backend change that made a much bigger difference to engagement than any new feature.",
-    tech: ["Flask", "SQLite", "Gamification", "Analytics"],
+    tech: ["Flask", "Python", "REST APIs", "SQLite"],
     url: "https://crictalx.kreesh.me",
     screenshots: [
       { src: "/projects/crictalx/Dashboard_1.png", label: "Dashboard" },
@@ -51,7 +55,9 @@ const secondary = [
   },
   {
     name: "SpiceGarden",
-    desc: "Front-end coursework project. Multi-page restaurant site with menu, reservation flow, and responsive design in vanilla HTML/CSS/JS.",
+    tagline: "Restaurant Management Website",
+    period: "Apr 2026",
+    desc: "Responsive restaurant management app with menu browsing, reservation workflows, and database integration, built with plain HTML, CSS, and JavaScript.",
     lesson:
       "First project where I had to keep a consistent layout across five separate pages by hand, with no framework or component system. Fighting CSS drift between Menu, Reservation, and Gallery pages taught me why component-based styling exists.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -65,31 +71,15 @@ const secondary = [
 ];
 
 export default function ProjectsSection() {
-  const [lb, setLb] = useState<{ src: string; label: string } | null>(null);
+  const [lb, setLb] = useState<{ items: Shot[]; index: number } | null>(null);
 
   return (
     <>
-      {/* Lightbox */}
       <AnimatePresence>
-        {lb && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4 md:p-8 cursor-pointer"
-            onClick={() => setLb(null)}>
-            <motion.div initial={{ scale: 0.95 }} animate={{ scale: 1 }}
-              className="relative max-w-5xl w-full" onClick={e => e.stopPropagation()}>
-              <Image src={lb.src} alt={lb.label} width={1400} height={900}
-                className="w-full h-auto max-h-[80vh] object-contain rounded-lg" />
-              <div className="mt-3 flex items-center justify-between">
-                <span className="text-[13px] text-white/80">{lb.label}</span>
-                <button onClick={() => setLb(null)}
-                  className="text-[12px] text-white/70 hover:text-white cursor-pointer">Close</button>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
+        {lb && <Lightbox items={lb.items} index={lb.index} onClose={() => setLb(null)} />}
       </AnimatePresence>
 
-      <section className="py-24 md:py-32">
+      <section id="projects" className="py-24 md:py-32">
         <div className="max-w-6xl mx-auto px-5 md:px-8">
           <SR>
             <div className="flex items-center gap-3 mb-12">
@@ -105,11 +95,12 @@ export default function ProjectsSection() {
                 {/* Header */}
                 <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-3">
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
                       <h3 className="text-[18px] font-bold text-text tracking-[-0.02em]">{brainbrew.name}</h3>
                       <span className="text-[12px] text-text-muted px-1.5 py-0.5 rounded border border-border">
                         {brainbrew.tagline}
                       </span>
+                      <span className="text-[12px] text-text-muted">{brainbrew.period}</span>
                     </div>
                     <a href={brainbrew.url} target="_blank" rel="noopener noreferrer"
                       className="text-[13px] font-medium text-accent hover:text-accent/80 transition-colors">
@@ -155,8 +146,9 @@ export default function ProjectsSection() {
               {/* BrainBrew Screenshots — proper grid with contain */}
               <div className="border-t border-border p-4">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-                  {brainbrew.screenshots.map((s) => (
-                    <div key={s.src} className="panel overflow-hidden cursor-pointer group" onClick={() => setLb(s)}>
+                  {brainbrew.screenshots.map((s, i) => (
+                    <div key={s.src} className="panel overflow-hidden cursor-pointer group"
+                      {...clickable(() => setLb({ items: brainbrew.screenshots, index: i }), `Expand BrainBrew ${s.label} screenshot`)}>
                       <div className="relative aspect-[16/10] overflow-hidden bg-bg-panel">
                         <Image src={s.src} alt={s.label} fill sizes="25vw"
                           className="object-contain group-hover:scale-[1.03] transition-transform duration-300" />
@@ -178,17 +170,17 @@ export default function ProjectsSection() {
                 <div className="panel overflow-hidden">
                   <div className="p-5 md:p-6">
                     <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-2">
-                      <h3 className="text-[16px] font-semibold text-text">{p.name}</h3>
-                      {p.url ? (
-                        <a href={p.url} target="_blank" rel="noopener noreferrer"
-                          className="text-[12px] font-medium text-accent hover:text-accent/80 transition-colors">
-                          {p.url.replace("https://", "")} →
-                        </a>
-                      ) : (
-                        <span className="text-[12px] text-text-muted">
-                          case study + screenshots incoming
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-[16px] font-semibold text-text">{p.name}</h3>
+                        <span className="text-[12px] text-text-muted px-1.5 py-0.5 rounded border border-border">
+                          {p.tagline}
                         </span>
-                      )}
+                        <span className="text-[12px] text-text-muted">{p.period}</span>
+                      </div>
+                      <a href={p.url} target="_blank" rel="noopener noreferrer"
+                        className="text-[12px] font-medium text-accent hover:text-accent/80 transition-colors">
+                        {p.url.replace("https://", "")} →
+                      </a>
                     </div>
                     <p className="text-[13px] text-text-secondary leading-[1.6] mb-3">{p.desc}</p>
 
@@ -207,8 +199,9 @@ export default function ProjectsSection() {
                   {/* Project Screenshots */}
                   <div className="border-t border-border p-4">
                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                      {p.screenshots.map((s) => (
-                        <div key={s.src} className="panel overflow-hidden cursor-pointer group" onClick={() => setLb(s)}>
+                      {p.screenshots.map((s, i) => (
+                        <div key={s.src} className="panel overflow-hidden cursor-pointer group"
+                          {...clickable(() => setLb({ items: p.screenshots, index: i }), `Expand ${p.name} ${s.label} screenshot`)}>
                           <div className="relative aspect-[16/10] overflow-hidden bg-bg-panel">
                             <Image src={s.src} alt={s.label} fill sizes="33vw"
                               className="object-contain group-hover:scale-[1.03] transition-transform duration-300" />

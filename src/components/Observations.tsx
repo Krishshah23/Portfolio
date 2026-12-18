@@ -13,7 +13,7 @@ const observations = [
     title: "Engagement requires stakes, not just rewards",
     body: "Adding XP and badges to BrainBrew had little effect on behavior. Introducing confidence scoring (where users stake points on their own certainty) measurably increased engagement. The incentive structure mattered more than the reward itself.",
     tag: "engagement",
-    source: "brainbrew, april 2026",
+    source: "brainbrew, march 2026",
   },
   {
     title: "Early feedback outweighs early polish",
