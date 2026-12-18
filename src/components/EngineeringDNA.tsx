@@ -15,7 +15,7 @@ const problems = [
   "Building habits that bring people back every day: Crictalx's streak mechanic",
   "Keeping many users' state consistent in real time: BrainBrew's quiz battles",
   "Turning a manual, ad-hoc process into something a system can automate: PathPilot's roadmap and job matching",
-  "Figuring out what actually drives engagement versus what just looks like it should: confidence scoring beat badges in BrainBrew",
+  "Figuring out what actually drives engagement versus what just looks like it should: confidence scoring beat plain rewards in Crictalx",
 ];
 
 const certifications = [
