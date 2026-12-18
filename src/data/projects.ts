@@ -156,29 +156,56 @@ export const projects: Project[] = [
     slug: "intervyuh",
     tone: "sand",
     name: "Intervyuh",
-    tagline: "Interview journal for students",
+    tagline: "Interview journal that builds your prep plan",
     period: "Sep 2026",
     url: "https://intervyuh.kreesh.me",
     repo: "https://github.com/Krishshah23/Intervyuh",
     summary:
-      "A journal that turns interview reflections into patterns. Log an interview in a couple of minutes, note what went well and what didn't, and recurring weaknesses surface on their own.",
+      "A private journal that turns interview reflections into a personal prep plan. Log each round and what went well or didn't; the app finds your recurring weaknesses, builds a question bank from what you couldn't answer, and gives each upcoming interview its own prep page.",
     highlights: [
-      "Dashboard with key stats, recent interviews and a rotating insight",
-      "Performance trend chart and average scores",
-      "Recurring-weakness detection with plain keyword matching, no external AI",
-      "Reminders pulled from your own past reflections, plus a pre-interview checklist",
-      "Search, filter, sort and CSV export of your history",
-      "JWT auth with bcrypt, light/dark mode, mobile bottom nav",
+      "AI reflection analysis with Claude: a summary, plus strengths and weaknesses tagged by category with supporting quotes",
+      "Applications pipeline: each company and role groups its rounds into Upcoming, In progress, Offer or Rejected",
+      "A prep page for every upcoming interview, with a saved checklist, your past learnings and likely questions from a pasted job description",
+      "Question bank built from the questions you couldn't answer, reviewed with spaced repetition and AI model answers",
+      "Insights: performance trend, averages by round type, recurring weaknesses with the sentences they came from, and alerts when ratings drop",
+      "Password reset by email, JSON/CSV export of your data, and drafts that save as you type",
     ],
     lesson:
-      "Most of the final fixes were deployment, not features: a Node DNS SRV lookup failure when connecting to MongoDB from Windows, and client-side routes that 404'd on Vercel until I added an SPA rewrite.",
-    tech: ["React", "Vite", "Tailwind CSS", "Recharts", "Node.js", "Express", "MongoDB", "JWT"],
+      "Interviews saved as UTC midnight but shown in local time landed a day early for anyone west of UTC. A date without a time is a calendar day, not a moment, so that's how it's stored and shown, and the client tests run in a US timezone to catch it.",
+    tech: ["React", "Vite", "Tailwind CSS", "TanStack Query", "Node.js", "Express", "MongoDB", "Zod", "Claude API", "Vitest", "GitHub Actions"],
     screenshots: [
       { src: "/projects/intervyuh/dashboard.png", label: "Dashboard", caption: "Stats, recent interviews and checklist (demo data)" },
       { src: "/projects/intervyuh/insights.png", label: "Insights", caption: "Trend chart and recurring weaknesses (demo data)" },
       { src: "/projects/intervyuh/interviews.png", label: "Interview history", caption: "Search, filter, sort and CSV export (demo data)" },
       { src: "/projects/intervyuh/add-interview.png", label: "Log an interview", caption: "Details plus a focused reflection section" },
     ],
+    caseStudy: {
+      architecture: [
+        { title: "Browser", detail: "React, TanStack Query" },
+        { title: "Express API", detail: "Auth, Zod validation, rate limits" },
+        { title: "Claude API", detail: "Reflection analysis, model answers" },
+      ],
+      architectureNote:
+        "MongoDB through Mongoose for storage, Resend for password-reset email, and a keyword analyzer for any reflection the AI hasn't analyzed.",
+      decisions: [
+        {
+          question: "Why log out only on a 401?",
+          answer: "A server hiccup shouldn't sign anyone out. Only a 401, meaning the session really is invalid, logs you out; any other error shows an error state and keeps you signed in.",
+        },
+        {
+          question: "How does the AI stay optional?",
+          answer: "Claude's replies are checked against a fixed format, run in the background, and are skipped when a reflection hasn't changed. Until a reflection has been analyzed, or when AI is off, a keyword analyzer finds the weaknesses instead.",
+        },
+        {
+          question: "Why one set of validation rules?",
+          answer: "The same Zod schemas check forms in the browser and requests on the server, so the two can't drift apart. Validated queries also shut out query-operator injection, and CSV exports neutralise spreadsheet formulas.",
+        },
+        {
+          question: "Why shorter review intervals?",
+          answer: "Classic SM-2 spaces reviews over months, but interview prep happens over days or weeks. The intervals start shorter, and a question you forgot comes back ten minutes later.",
+        },
+      ],
+    },
   },
   {
     slug: "crictalx",
