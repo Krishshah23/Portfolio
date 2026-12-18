@@ -6,12 +6,10 @@ import Notes from "@/components/Notes";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import { StatusProvider } from "@/components/StatusProvider";
-import Spotlight from "@/components/ui/Spotlight";
 
 export default function Home() {
   return (
     <StatusProvider>
-      <Spotlight />
       <Navbar />
       <main>
         <Hero />

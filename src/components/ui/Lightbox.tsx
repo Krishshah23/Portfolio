@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import Image from "next/image";
 
 export type Shot = { src: string; label: string };
@@ -47,20 +46,14 @@ export default function Lightbox({
   const s = items[idx];
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+    <div
       role="dialog"
       aria-modal="true"
       aria-label={`${s.label} screenshot`}
-      className="fixed inset-0 z-[70] bg-black/85 flex items-center justify-center p-4 md:p-8 cursor-pointer"
+      className="fixed inset-0 z-[70] bg-[#141310]/92 flex items-center justify-center p-4 md:p-8 cursor-pointer"
       onClick={onClose}
     >
-      <motion.div
-        initial={{ scale: 0.95 }}
-        animate={{ scale: 1 }}
-        key={idx}
+      <div
         className="relative max-w-5xl w-full cursor-default"
         onClick={(e) => e.stopPropagation()}
       >
@@ -69,20 +62,20 @@ export default function Lightbox({
           alt={s.label}
           width={1400}
           height={900}
-          className="w-full h-auto max-h-[80vh] object-contain rounded-lg"
+          className="w-full h-auto max-h-[80vh] object-contain rounded-xl"
         />
         <div className="mt-3 flex items-center justify-between">
-          <span className="text-[13px] text-white/80">{s.label}</span>
+          <span className="text-[15px] font-medium text-white/90">{s.label}</span>
           <div className="flex items-center gap-4">
             {many && (
-              <span className="text-[12px] text-white/50">
+              <span className="text-[14px] text-white/60 tabular-nums">
                 {idx + 1}/{items.length}
               </span>
             )}
             <button
               ref={closeRef}
               onClick={onClose}
-              className="text-[12px] text-white/70 hover:text-white cursor-pointer"
+              className="text-[14px] font-medium text-white/80 hover:text-white rounded-full px-3 py-1.5 hover:bg-white/10 cursor-pointer"
             >
               Close <span className="text-white/40">(Esc)</span>
             </button>
@@ -93,20 +86,20 @@ export default function Lightbox({
             <button
               aria-label="Previous screenshot"
               onClick={() => setIdx((i) => (i - 1 + items.length) % items.length)}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 flex items-center justify-center text-white text-[22px] leading-none cursor-pointer"
             >
               ‹
             </button>
             <button
               aria-label="Next screenshot"
               onClick={() => setIdx((i) => (i + 1) % items.length)}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer transition-colors"
+              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 flex items-center justify-center text-white text-[22px] leading-none cursor-pointer"
             >
               ›
             </button>
           </>
         )}
-      </motion.div>
-    </motion.div>
+      </div>
+    </div>
   );
 }

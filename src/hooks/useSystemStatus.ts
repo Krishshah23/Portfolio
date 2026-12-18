@@ -49,9 +49,9 @@ export function useSystemStatus(urls: string[]) {
 
 export const statusDot: Record<SystemStatus, string> = {
   checking: "bg-text-muted",
-  waking: "bg-amber-500 animate-pulse",
+  waking: "bg-warning",
   up: "bg-success",
-  down: "bg-red-500",
+  down: "bg-danger",
 };
 
 export const statusLabel: Record<SystemStatus, string> = {

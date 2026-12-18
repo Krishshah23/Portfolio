@@ -3,42 +3,42 @@ import { channels } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border mt-8">
-      <div className="max-w-6xl mx-auto px-4 md:px-6 py-10 flex flex-col md:flex-row md:items-start md:justify-between gap-8">
-        <div>
-          <p className="text-[15px] font-semibold text-text">Krish Shah</p>
-          <p className="text-[13px] text-text-muted mt-1">Built with Next.js, Tailwind CSS and Framer Motion.</p>
-          <p className="text-[12px] text-text-muted mt-4">
+    <footer className="mt-8 border-t border-rule">
+      <div className="max-w-6xl mx-auto px-5 md:px-8 pt-10 pb-12 grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10">
+        <div className="col-span-2 md:col-span-6">
+          <p className="display text-[22px]">Krish Shah</p>
+          <p className="text-[15px] text-text-secondary mt-1.5 max-w-[42ch]">
+            Built with Next.js and Tailwind CSS. Headings in Bricolage Grotesque, text in Figtree.
+          </p>
+          <p className="text-[14px] text-text-muted mt-6">
             © {new Date().getFullYear()} Krish Shah ·{" "}
-            <a href="#" className="hover:text-accent transition-colors">Back to top ↑</a>
+            <a href="#" className="link hover:text-text">Back to top ↑</a>
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-[13px]">
-          <div>
-            <p className="eyebrow mb-3">Live</p>
-            <ul className="space-y-1.5">
-              {liveSystems.map((p) => (
-                <li key={p.href}>
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-accent transition-colors">
-                    {p.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="eyebrow mb-3">Elsewhere</p>
-            <ul className="space-y-1.5">
-              {channels.map((c) => (
-                <li key={c.label}>
-                  <a href={c.href} target={c.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
-                    className="text-text-secondary hover:text-accent transition-colors">
-                    {c.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-3">Live</p>
+          <ul className="space-y-1.5 text-[15px]">
+            {liveSystems.map((p) => (
+              <li key={p.href}>
+                <a href={p.href} target="_blank" rel="noopener noreferrer" className="text-text-secondary hover:text-text">
+                  {p.name}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="md:col-span-3">
+          <p className="eyebrow mb-3">Elsewhere</p>
+          <ul className="space-y-1.5 text-[15px]">
+            {channels.map((c) => (
+              <li key={c.label}>
+                <a href={c.href} target={c.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
+                  className="text-text-secondary hover:text-text">
+                  {c.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

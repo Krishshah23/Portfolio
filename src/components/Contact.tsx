@@ -1,18 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
 import { channels, currently, RESUME_PATH } from "@/data/site";
-import SR from "./ui/ScrollReveal";
 import SectionHeader from "./ui/SectionHeader";
 
 // Web3Forms public access key: safe to ship, it only allows sending to the owner's inbox.
 const WEB3FORMS_KEY = "66a38b50-a87d-4364-ab53-291c24dbb149";
 
 type Status = "idle" | "sending" | "sent" | "error";
-
-const field =
-  "w-full px-4 py-3 rounded-xl bg-bg-panel border border-border text-[14px] text-text placeholder:text-text-muted focus:outline-none focus:border-accent/50 transition-colors";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", msg: "" });
@@ -45,109 +40,98 @@ export default function Contact() {
 
   return (
     <section id="contact" className="py-16 md:py-24">
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
         <SectionHeader
-          index="04"
           eyebrow="Contact"
           title="Let's build something"
-          description="I'm looking for a software development internship. Questions about anything on this page are welcome too."
+          description="Write to me about anything on this page, a project idea, or something you're building."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-5">
           {/* Form */}
-          <SR className="lg:col-span-7 lg:row-span-2 h-full">
-            <div className="card p-6 md:p-8 h-full">
-              <h3 className="text-[20px] font-bold tracking-[-0.02em] text-text">Send a message</h3>
-              <p className="text-[14px] text-text-secondary mt-1 mb-6">
-                Internship opportunities, project ideas, or just a chat about what you&apos;re building.
-              </p>
-              <form onSubmit={send} className="space-y-3">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <label className="block">
-                    <span className="sr-only">Name</span>
-                    <input type="text" required autoComplete="name" placeholder="Name" value={form.name}
-                      onChange={(e) => setForm({ ...form, name: e.target.value })} className={field} />
-                  </label>
-                  <label className="block">
-                    <span className="sr-only">Email</span>
-                    <input type="email" required autoComplete="email" placeholder="Email" value={form.email}
-                      onChange={(e) => setForm({ ...form, email: e.target.value })} className={field} />
-                  </label>
-                </div>
+          <div className="card lg:col-span-7 lg:row-span-2 p-6 sm:p-8 md:p-9">
+            <h3 className="display text-[24px]">Send a message</h3>
+            <p className="text-[16px] text-text-secondary mt-1.5 mb-7">
+              Project ideas, questions about my work, or just a chat about what you&apos;re building.
+            </p>
+            <form onSubmit={send} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <label className="block">
-                  <span className="sr-only">Message</span>
-                  <textarea required rows={6} placeholder="Message" value={form.msg}
-                    onChange={(e) => setForm({ ...form, msg: e.target.value })} className={`${field} resize-none`} />
+                  <span className="block text-[14px] font-medium text-text-secondary mb-1.5">Name</span>
+                  <input type="text" required autoComplete="name" value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })} className="field" />
                 </label>
-                <button type="submit" disabled={status === "sending"}
-                  className="w-full sm:w-auto px-6 py-3 rounded-full bg-accent text-on-accent text-[13px] font-medium hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
-                  {status === "sending" ? "Sending…" : "Send message"}
-                </button>
-              </form>
-              <div aria-live="polite">
-                <AnimatePresence>
-                  {status === "sent" && (
-                    <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="mt-4 px-4 py-2.5 rounded-xl bg-success-dim text-[13px] text-success">
-                      Message delivered. I&apos;ll get back to you soon.
-                    </motion.p>
-                  )}
-                  {status === "error" && (
-                    <motion.p initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}
-                      className="mt-4 px-4 py-2.5 rounded-xl bg-red-500/10 text-[13px] text-red-600">
-                      Something went wrong. Email me at{" "}
-                      <a href="mailto:krish23076@gmail.com" className="underline">krish23076@gmail.com</a>
-                    </motion.p>
-                  )}
-                </AnimatePresence>
+                <label className="block">
+                  <span className="block text-[14px] font-medium text-text-secondary mb-1.5">Email</span>
+                  <input type="email" required autoComplete="email" value={form.email}
+                    onChange={(e) => setForm({ ...form, email: e.target.value })} className="field" />
+                </label>
               </div>
+              <label className="block">
+                <span className="block text-[14px] font-medium text-text-secondary mb-1.5">Message</span>
+                <textarea required rows={6} value={form.msg}
+                  onChange={(e) => setForm({ ...form, msg: e.target.value })} className="field resize-y min-h-[150px]" />
+              </label>
+              <button type="submit" disabled={status === "sending"}
+                className="btn btn-primary disabled:opacity-60 disabled:cursor-not-allowed">
+                {status === "sending" ? "Sending…" : "Send message"}
+              </button>
+            </form>
+            <div aria-live="polite">
+              {status === "sent" && (
+                <p className="mt-5 tone tone-sage rounded-2xl px-4 py-3 text-[15px]">
+                  Message delivered. I&apos;ll get back to you soon.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="mt-5 tone tone-rose rounded-2xl px-4 py-3 text-[15px]">
+                  Something went wrong. Email me at{" "}
+                  <a href="mailto:krish23076@gmail.com" className="link font-medium">krish23076@gmail.com</a>
+                </p>
+              )}
             </div>
-          </SR>
+          </div>
 
           {/* Channels */}
-          <SR delay={0.05} className="lg:col-span-5 h-full">
-            <div className="card p-3 h-full">
-              <ul>
-                {channels.map((c) => (
-                  <li key={c.label}>
-                    <a href={c.href} target={c.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
-                      className="group flex items-center justify-between px-4 py-3 rounded-xl hover:bg-bg-hover transition-colors">
-                      <span>
-                        <span className="block text-[14px] font-medium text-text">{c.label}</span>
-                        <span className="block text-[12px] text-text-muted">{c.handle}</span>
-                      </span>
-                      <span className="text-text-muted group-hover:text-accent group-hover:translate-x-0.5 transition-all" aria-hidden>↗</span>
-                    </a>
-                  </li>
-                ))}
-                <li>
-                  <a href={RESUME_PATH} download
-                    className="group flex items-center justify-between px-4 py-3 rounded-xl hover:bg-bg-hover transition-colors">
+          <div className="tone tone-sky rounded-[28px] lg:col-span-5 p-3 sm:p-4">
+            <ul>
+              {channels.map((c) => (
+                <li key={c.label}>
+                  <a href={c.href} target={c.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer"
+                    className="flex items-center justify-between gap-4 rounded-2xl px-4 py-3 hover:bg-[var(--chip-on-tone)] transition-colors">
                     <span>
-                      <span className="block text-[14px] font-medium text-text">Résumé</span>
-                      <span className="block text-[12px] text-text-muted">PDF · 1 page</span>
+                      <span className="block text-[16px] font-semibold">{c.label}</span>
+                      <span className="block text-[14px] tone-soft">{c.handle}</span>
                     </span>
-                    <span className="text-text-muted group-hover:text-accent transition-colors" aria-hidden>↓</span>
+                    <span className="tone-soft" aria-hidden>↗</span>
                   </a>
                 </li>
-              </ul>
-            </div>
-          </SR>
+              ))}
+              <li>
+                <a href={RESUME_PATH} download
+                  className="flex items-center justify-between gap-4 rounded-2xl px-4 py-3 hover:bg-[var(--chip-on-tone)] transition-colors">
+                  <span>
+                    <span className="block text-[16px] font-semibold">Résumé</span>
+                    <span className="block text-[14px] tone-soft">PDF, 1 page</span>
+                  </span>
+                  <span className="tone-soft" aria-hidden>↓</span>
+                </a>
+              </li>
+            </ul>
+          </div>
 
           {/* Currently */}
-          <SR delay={0.1} className="lg:col-span-5 h-full">
-            <div className="card p-6 md:p-7 h-full">
-              <span className="eyebrow">Currently</span>
-              <dl className="mt-4 space-y-2.5">
-                {currently.map((c) => (
-                  <div key={c.label} className="flex gap-4 text-[13px]">
-                    <dt className="text-text-muted w-20 shrink-0">{c.label}</dt>
-                    <dd className="text-text-secondary">{c.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </SR>
+          <div className="card lg:col-span-5 p-6 sm:p-8">
+            <h3 className="display text-[22px]">Currently</h3>
+            <dl className="mt-4 space-y-2.5">
+              {currently.map((c) => (
+                <div key={c.label} className="grid grid-cols-[96px_1fr] gap-4 text-[15px]">
+                  <dt className="text-text-muted">{c.label}</dt>
+                  <dd className="text-text">{c.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </div>
     </section>

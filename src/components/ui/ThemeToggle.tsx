@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore, createContext, useContext, type ReactNode } from "react";
+import { Moon, Sun } from "lucide-react";
 
 type Theme = "light" | "dark";
 
@@ -55,34 +56,18 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-function SunIcon() {
-  return (
-    <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg width={13} height={13} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
-  );
-}
-
 export function ThemeSwitch() {
   const { theme, toggle } = useTheme();
+  const next = theme === "light" ? "dark" : "light";
 
   return (
     <button
       onClick={toggle}
-      className="flex items-center justify-center w-7 h-7 rounded-md text-text-muted hover:text-text border border-border hover:border-border-hover transition-all cursor-pointer"
-      title={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
-      aria-label={`Switch to ${theme === "light" ? "dark" : "light"} mode`}
+      className="icon-btn text-text-secondary hover:text-text"
+      title={`Switch to ${next} mode`}
+      aria-label={`Switch to ${next} mode`}
     >
-      {theme === "light" ? <MoonIcon /> : <SunIcon />}
+      {theme === "light" ? <Moon size={18} strokeWidth={1.75} aria-hidden /> : <Sun size={18} strokeWidth={1.75} aria-hidden />}
     </button>
   );
 }

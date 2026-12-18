@@ -14,18 +14,10 @@ export const profile = {
   intro:
     "Third-year Computer Science student in Ahmedabad. In 2026 I took six apps from idea to production, from an ML-powered career platform to a real-time co-op game, after delivering 30+ freelance projects for other CS students.",
   focus: "I care about two things: how people actually use a product, and whether the system underneath holds up once they do.",
-  seeking: "software development internship",
   location: "Ahmedabad, India",
   timezone: "IST",
   photo: "/profile.webp",
 };
-
-export const quickStats = [
-  { value: "6", label: "apps live in production" },
-  { value: "30+", label: "freelance projects delivered" },
-  { value: "260+", label: "BrainBrew users in 48 hours" },
-  { value: "100+", label: "PathPilot AI users" },
-];
 
 /** The 2025–26 story, oldest first. Shown as a timeline in the About section. */
 export const journey = [
@@ -35,22 +27,46 @@ export const journey = [
   { date: "Apr 2026", title: "SpiceGarden", detail: "Five pages, no framework" },
   { date: "Jun 2026", title: "PathPilot AI", detail: "Three services, seven ML models" },
   { date: "Sep 2026", title: "Intervyuh", detail: "Interview journal that surfaces recurring weaknesses" },
+  { date: "Oct 2026", title: "Scaffolded Edtech", detail: "Joined as a product engineering intern" },
   { date: "Dec 2026", title: "Sudoku Together", detail: "Real-time co-op over WebSockets" },
 ];
 
-export const experience = {
-  title: "Freelance Software Developer",
-  org: "Self-employed · Remote",
-  period: "May 2025 – Jul 2026",
-  points: [
-    "Delivered 30+ software projects for international Computer Science students across Java, Python, databases and web technologies.",
-    "Built, debugged and deployed full-stack applications while managing end-to-end client communication and deadlines.",
-  ],
-  stats: [
-    { value: "30+", label: "projects" },
-    { value: "1.2 yrs", label: "duration" },
-  ],
+export type Role = {
+  title: string;
+  org: string;
+  period: string;
+  /** The role I am in right now; shown in the hero and tagged "Now". */
+  current?: boolean;
+  points: string[];
+  stats?: { value: string; label: string }[];
 };
+
+/** Work history, newest first. */
+export const experience: Role[] = [
+  {
+    title: "Product Engineering Intern",
+    org: "Scaffolded Edtech",
+    period: "Oct 2026 – Present",
+    current: true,
+    points: [
+      "Build features for Scaffolded's edtech product, from understanding the user problem to shipping the change.",
+      "Work closely with the product side on what to build next, based on how learners actually use the platform.",
+    ],
+  },
+  {
+    title: "Freelance Software Developer",
+    org: "Self-employed · Remote",
+    period: "May 2025 – Jul 2026",
+    points: [
+      "Delivered 30+ software projects for international Computer Science students across Java, Python, databases and web technologies.",
+      "Built, debugged and deployed full-stack applications while managing end-to-end client communication and deadlines.",
+    ],
+    stats: [
+      { value: "30+", label: "projects" },
+      { value: "1.2 yrs", label: "duration" },
+    ],
+  },
+];
 
 export const education = {
   school: "LJ Institute of Engineering and Technology",
@@ -133,7 +149,7 @@ export const channels = [
 ] as const;
 
 export const currently = [
-  { label: "Seeking", value: "Software development internship" },
+  { label: "Working", value: "Product engineering intern, Scaffolded Edtech" },
   { label: "Studying", value: "B.Tech CS, 3rd year" },
   { label: "Learning", value: "Data structures & algorithms, applied ML" },
   { label: "Reading", value: "Designing Data-Intensive Applications" },

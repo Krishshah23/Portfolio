@@ -7,62 +7,34 @@ export const contentType = "image/png";
 export default async function Image() {
   return new ImageResponse(
     (
-      <div
-        style={{
-          width: "100%",
-          height: "100%",
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "space-between",
-          background: "#faf6f0",
-          padding: "72px 80px",
-        }}
-      >
+      <div style={{ width: "100%", height: "100%", display: "flex", background: "#f6f3ec", padding: 40 }}>
         <div
           style={{
-            fontSize: 22,
-            color: "#c2410c",
-            fontWeight: 600,
-          }}
-        >
-          Computer Science Student · Full-Stack Developer
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div
-            style={{
-              fontSize: 104,
-              fontWeight: 700,
-              color: "#241d14",
-              letterSpacing: -3,
-              lineHeight: 1,
-            }}
-          >
-            Krish Shah
-          </div>
-          <div
-            style={{
-              fontSize: 28,
-              color: "#59503f",
-              marginTop: 24,
-              maxWidth: 820,
-            }}
-          >
-            Building real products like PathPilot AI, BrainBrew, and Crictalx. Open to software development internships.
-          </div>
-        </div>
-
-        <div
-          style={{
+            flex: 1,
             display: "flex",
-            alignItems: "center",
-            fontSize: 24,
-            color: "#8a7d67",
-            borderTop: "1px solid #e7dcc9",
-            paddingTop: 28,
+            flexDirection: "column",
+            justifyContent: "space-between",
+            background: "#f3dccb",
+            color: "#3d2618",
+            borderRadius: 40,
+            padding: "56px 64px",
           }}
         >
-          kreesh.me
+          <div style={{ fontSize: 24, color: "#6b4a37" }}>CS student &amp; full-stack developer · Ahmedabad</div>
+
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <div style={{ fontSize: 112, fontWeight: 700, letterSpacing: -4, lineHeight: 1 }}>Krish Shah</div>
+            <div style={{ fontSize: 40, marginTop: 24, letterSpacing: -1 }}>I build products and ship them to real users.</div>
+          </div>
+
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 24 }}>
+            <div style={{ fontWeight: 600 }}>kreesh.me</div>
+            <div style={{ display: "flex", alignItems: "center" }}>
+              {["#dde8d3", "#dae6f1", "#f1e4c4", "#e5ddf1"].map((c) => (
+                <div key={c} style={{ width: 28, height: 28, borderRadius: 14, background: c, marginLeft: 10, border: "2px solid #f6f3ec" }} />
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     ),

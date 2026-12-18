@@ -2,17 +2,16 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { X } from "lucide-react";
 import type { Project } from "@/data/projects";
 import { statusDot, statusLabel } from "@/hooks/useSystemStatus";
 import Lightbox from "./ui/Lightbox";
-import { lockScroll, unlockScroll } from "./ui/SmoothScroll";
 import { useStatus } from "./StatusProvider";
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="mt-9">
-      <h3 className="eyebrow mb-4">{title}</h3>
+    <section>
+      <h3 className="display text-[22px] md:text-[24px] mb-4">{title}</h3>
       {children}
     </section>
   );
@@ -34,7 +33,8 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
 
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
-    lockScroll();
+    const html = document.documentElement;
+    html.style.overflow = "hidden";
     closeRef.current?.focus();
 
     const onKey = (e: KeyboardEvent) => {
@@ -59,191 +59,167 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
-      unlockScroll();
+      html.style.overflow = "";
       previouslyFocused?.focus();
     };
   }, []);
 
   return (
     <>
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.2 }}
-        className="fixed inset-0 z-[60] bg-black/50 backdrop-blur-sm overflow-y-auto overscroll-contain"
-        data-lenis-prevent
-        onClick={onClose}
-      >
-        <div className="min-h-full flex items-start md:items-center justify-center p-3 md:p-8">
-          <motion.div
+      <div className="fixed inset-0 z-[60] bg-black/50 overflow-y-auto overscroll-contain" onClick={onClose}>
+        <div className="min-h-full flex items-start justify-center p-0 md:p-8">
+          <div
             ref={panelRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="project-dialog-title"
-            initial={{ opacity: 0, y: 24, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.98 }}
-            transition={{ duration: 0.3, ease: [0.25, 0.4, 0.25, 1] }}
-            className="relative w-full max-w-4xl card rounded-3xl p-6 md:p-10 cursor-auto"
+            className="relative w-full max-w-5xl bg-bg md:rounded-[32px] overflow-hidden cursor-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <button
-              ref={closeRef}
-              onClick={onClose}
-              aria-label="Close project details"
-              className="absolute top-4 right-4 md:top-6 md:right-6 w-9 h-9 rounded-full border border-border text-text-muted hover:text-text hover:border-border-hover flex items-center justify-center cursor-pointer transition-colors"
-            >
-              ✕
-            </button>
-
-            {/* Header */}
-            <div className="flex items-center gap-2 flex-wrap pr-12">
-              {project.badge && (
-                <span className="px-2 py-0.5 rounded-full bg-accent-dim text-accent text-[11px] font-medium">{project.badge}</span>
-              )}
-              <span className="text-[12px] text-text-muted">{project.period}</span>
-              <span className="flex items-center gap-1.5 text-[12px] text-text-muted">
-                · <span className={`w-1.5 h-1.5 rounded-full ${statusDot[st]}`} aria-hidden /> {statusLabel[st]}
-              </span>
-            </div>
-            <h2 id="project-dialog-title" className="text-[32px] md:text-[44px] font-bold tracking-[-0.04em] text-text leading-[1.05] mt-3">
-              {project.name}
-            </h2>
-            <p className="text-[15px] text-accent font-medium mt-1.5">{project.tagline}</p>
-            <p className="text-[16px] text-text-secondary leading-[1.7] mt-4 max-w-2xl">{project.summary}</p>
-
-            <div className="flex flex-wrap gap-2.5 mt-6">
-              <a href={project.url} target="_blank" rel="noopener noreferrer"
-                className="px-4 py-2 text-[13px] font-medium text-on-accent bg-accent rounded-full hover:opacity-90 transition-opacity">
-                Open live site ↗
-              </a>
-              {project.repo && (
-                <a href={project.repo} target="_blank" rel="noopener noreferrer"
-                  className="px-4 py-2 text-[13px] font-medium text-text border border-border rounded-full hover:border-border-hover hover:bg-bg-hover transition-colors">
-                  Source on GitHub ↗
-                </a>
-              )}
-            </div>
-
-            {project.stats && (
-              <dl className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8">
-                {project.stats.map((s) => (
-                  <div key={s.label} className="rounded-2xl bg-bg-panel border border-border p-4">
-                    <dt className="text-[11px] text-text-muted uppercase tracking-wider">{s.label}</dt>
-                    <dd className="text-[22px] font-bold text-text leading-tight mt-1">{s.value}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
-
-            {/* Gallery */}
-            <Section title={`Screenshots · ${project.screenshots.length}`}>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {project.screenshots.map((s, i) => (
-                  <button
-                    key={s.src}
-                    type="button"
-                    onClick={() => setShot(i)}
-                    aria-label={`Enlarge ${s.label} screenshot`}
-                    className={`group text-left cursor-zoom-in ${i === 0 && project.screenshots.length % 2 === 1 ? "sm:col-span-2" : ""}`}
-                  >
-                    <div className="shot-frame">
-                      <div className="relative aspect-[16/10]">
-                        <Image src={s.src} alt={`${project.name} ${s.label}`} fill sizes="(min-width: 768px) 440px, 100vw"
-                          className="object-cover object-top group-hover:scale-[1.015] transition-transform duration-500" />
-                      </div>
-                    </div>
-                    <div className="mt-2 text-[12px]">
-                      <span className="text-text font-medium">{s.label}</span>
-                      {s.caption && <span className="text-text-muted"> · {s.caption}</span>}
-                    </div>
-                  </button>
-                ))}
+            <div className={`tone tone-${project.tone} px-6 pt-6 pb-9 sm:px-10 md:px-12 md:pt-8 md:pb-12`}>
+              <div className="flex items-center justify-between gap-4">
+                <p className="eyebrow">
+                  Case study · {project.period}
+                  {project.badge && ` · ${project.badge}`}
+                </p>
+                <button ref={closeRef} onClick={onClose} aria-label="Close project details" className="icon-btn -mr-2">
+                  <X size={20} strokeWidth={1.75} aria-hidden />
+                </button>
               </div>
-            </Section>
 
-            <Section title="What it does">
-              <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2.5">
-                {project.highlights.map((h) => (
-                  <li key={h} className="flex gap-2.5 text-[14px] text-text-secondary leading-[1.6]">
-                    <span className="text-accent shrink-0" aria-hidden>→</span>
-                    {h}
-                  </li>
-                ))}
-              </ul>
-            </Section>
+              <h2 id="project-dialog-title" className="display mt-4 text-[clamp(2.4rem,5.4vw,4rem)] leading-[1]">
+                {project.name}
+              </h2>
+              <p className="mt-2 text-[18px] font-medium tone-soft">{project.tagline}</p>
+              <p className="mt-5 text-[17px] leading-[1.65] tone-soft max-w-3xl">{project.summary}</p>
 
-            {cs?.architecture && (
-              <Section title="Architecture">
-                <div className="flex flex-col md:flex-row md:items-stretch gap-2">
-                  {cs.architecture.map((a, i) => (
-                    <div key={a.title} className="flex flex-col md:flex-row items-center gap-2 flex-1">
-                      <div className="w-full rounded-2xl bg-bg-panel border border-border p-4 h-full">
-                        <div className="text-[14px] font-semibold text-text">{a.title}</div>
-                        <div className="text-[12px] text-text-secondary mt-0.5">{a.detail}</div>
-                      </div>
-                      {i < cs.architecture!.length - 1 && <span className="text-accent md:rotate-0 rotate-90" aria-hidden>→</span>}
+              <div className="mt-7 flex flex-wrap items-center gap-2.5">
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                  Open live site ↗
+                </a>
+                {project.repo && (
+                  <a href={project.repo} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                    Source on GitHub ↗
+                  </a>
+                )}
+                <span className="flex items-center gap-2 text-[14px] font-medium tone-soft ml-1">
+                  <span className={`dot ${statusDot[st]}`} aria-hidden /> {statusLabel[st]}
+                </span>
+              </div>
+
+              {project.stats && (
+                <dl className="mt-9 flex flex-wrap gap-x-10 gap-y-5">
+                  {project.stats.map((s) => (
+                    <div key={s.label} className="flex flex-col-reverse justify-end">
+                      <dt className="text-[14px] tone-soft">{s.label}</dt>
+                      <dd className="display text-[34px] leading-[1.1] tabular-nums">{s.value}</dd>
                     </div>
                   ))}
-                </div>
-                {cs.architectureNote && <p className="text-[13px] text-text-muted mt-3">{cs.architectureNote}</p>}
-              </Section>
-            )}
+                </dl>
+              )}
+            </div>
 
-            {cs?.timeline && (
-              <Section title="How it evolved">
-                <ol className="relative border-l border-border ml-1.5 space-y-5">
-                  {cs.timeline.map((m, i) => (
-                    <li key={m.version} className="pl-5 relative">
-                      <span className={`absolute -left-[5px] top-1.5 w-[9px] h-[9px] rounded-full border-2 ${
-                        i === cs.timeline!.length - 1 ? "bg-accent border-accent" : "bg-bg-elevated border-border-hover"
-                      }`} aria-hidden />
-                      <div className="flex items-baseline gap-3 flex-wrap">
-                        <span className="text-[12px] font-mono text-accent">{m.version}</span>
-                        <span className="text-[12px] text-text-muted">{m.date}</span>
-                        <span className="text-[14px] font-semibold text-text">{m.title}</span>
+            <div className="px-6 py-10 sm:px-10 md:px-12 md:py-12 space-y-12">
+              <Section title="Screenshots">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-6">
+                  {project.screenshots.map((s, i) => (
+                    <button
+                      key={s.src}
+                      type="button"
+                      onClick={() => setShot(i)}
+                      aria-label={`Enlarge ${s.label} screenshot`}
+                      className={`text-left cursor-zoom-in group ${i === 0 && project.screenshots.length % 2 === 1 ? "sm:col-span-2" : ""}`}
+                    >
+                      <div className="shot aspect-[16/10]">
+                        <Image src={s.src} alt={`${project.name} ${s.label}`} fill sizes="(min-width: 768px) 460px, 100vw" className="object-cover object-top" />
                       </div>
-                      <p className="text-[13px] text-text-secondary leading-[1.6] mt-1">{m.desc}</p>
+                      <p className="mt-2.5 text-[14px] leading-[1.5]">
+                        <span className="font-semibold text-text group-hover:underline underline-offset-2">{s.label}</span>
+                        {s.caption && <span className="text-text-secondary"> · {s.caption}</span>}
+                      </p>
+                    </button>
+                  ))}
+                </div>
+              </Section>
+
+              <Section title="What it does">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {project.highlights.map((h) => (
+                    <li key={h} className="card !rounded-2xl px-5 py-4 text-[15px] leading-[1.55] text-text-secondary">
+                      {h}
                     </li>
                   ))}
-                </ol>
+                </ul>
               </Section>
-            )}
 
-            {cs?.decisions && (
-              <Section title="Engineering decisions">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                  {cs.decisions.map((d) => (
-                    <div key={d.question} className="rounded-2xl bg-bg-panel border border-border p-5">
-                      <h4 className="text-[14px] font-semibold text-text mb-1.5">{d.question}</h4>
-                      <p className="text-[13px] text-text-secondary leading-[1.65]">{d.answer}</p>
-                    </div>
+              {cs?.architecture && (
+                <Section title="Architecture">
+                  <ol className="grid grid-cols-1 md:grid-flow-col md:auto-cols-fr gap-3">
+                    {cs.architecture.map((a, i) => (
+                      <li key={a.title} className="card !rounded-2xl p-5">
+                        <span className="text-[13px] font-medium text-text-muted">Step {i + 1}</span>
+                        <div className="text-[16px] font-semibold text-text mt-1">{a.title}</div>
+                        <div className="text-[14px] text-text-secondary mt-1 leading-[1.5]">{a.detail}</div>
+                      </li>
+                    ))}
+                  </ol>
+                  {cs.architectureNote && <p className="text-[14px] text-text-muted mt-3">{cs.architectureNote}</p>}
+                </Section>
+              )}
+
+              {cs?.timeline && (
+                <Section title="How it evolved">
+                  <ol className="border-t border-rule">
+                    {cs.timeline.map((m) => (
+                      <li key={m.version} className="grid grid-cols-[72px_1fr] md:grid-cols-[84px_120px_1fr] gap-x-4 py-4 border-b border-rule">
+                        <span className="display text-[17px]">{m.version}</span>
+                        <span className="text-[14px] text-text-muted hidden md:block pt-[2px]">{m.date}</span>
+                        <div>
+                          <div className="text-[16px] font-semibold text-text">
+                            {m.title} <span className="md:hidden text-[13px] font-normal text-text-muted">· {m.date}</span>
+                          </div>
+                          <p className="text-[15px] text-text-secondary leading-[1.55] mt-0.5">{m.desc}</p>
+                        </div>
+                      </li>
+                    ))}
+                  </ol>
+                </Section>
+              )}
+
+              {cs?.decisions && (
+                <Section title="Engineering decisions">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    {cs.decisions.map((d) => (
+                      <div key={d.question} className="rounded-2xl p-5 shadow-[inset_0_0_0_1px_var(--color-rule)]">
+                        <h4 className="text-[16px] font-semibold text-text">{d.question}</h4>
+                        <p className="text-[15px] text-text-secondary leading-[1.6] mt-1.5">{d.answer}</p>
+                      </div>
+                    ))}
+                  </div>
+                </Section>
+              )}
+
+              {project.lesson && (
+                <Section title="What I learned">
+                  <p className={`tone tone-${project.tone} rounded-2xl px-6 py-6 md:px-8 md:py-7 text-[18px] md:text-[20px] leading-[1.55] font-medium`}>
+                    {project.lesson}
+                  </p>
+                </Section>
+              )}
+
+              <Section title="Built with">
+                <ul className="flex flex-wrap gap-1.5">
+                  {project.tech.map((t) => (
+                    <li key={t} className="chip">{t}</li>
                   ))}
-                </div>
+                </ul>
               </Section>
-            )}
-
-            {project.lesson && (
-              <Section title="What I learned">
-                <p className="text-[15px] text-text leading-[1.7] pl-4 border-l-2 border-accent">{project.lesson}</p>
-              </Section>
-            )}
-
-            <Section title="Built with">
-              <div className="flex flex-wrap gap-1.5">
-                {project.tech.map((t) => (
-                  <span key={t} className="chip">{t}</span>
-                ))}
-              </div>
-            </Section>
-          </motion.div>
+            </div>
+          </div>
         </div>
-      </motion.div>
+      </div>
 
-      <AnimatePresence>
-        {shot !== null && <Lightbox items={project.screenshots} index={shot} onClose={() => setShot(null)} />}
-      </AnimatePresence>
+      {shot !== null && <Lightbox items={project.screenshots} index={shot} onClose={() => setShot(null)} />}
     </>
   );
 }

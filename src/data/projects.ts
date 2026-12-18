@@ -1,20 +1,22 @@
 /*
  * Every project shown on the site lives here. To add one: append an entry,
- * drop its screenshots in public/projects/<slug>/, and pick a bento `size`.
+ * and drop its screenshots in public/projects/<slug>/ (the first one is the cover).
  * Dates and claims should match public/Krish_Shah_Resume.pdf where it lists the project.
  */
 
 export type Shot = { src: string; label: string; caption?: string };
 
+/** Colour block used for the project card and its case-study header. */
+export type Tone = "peach" | "sky" | "sage" | "sand" | "lav" | "rose";
+
 export type Project = {
   slug: string;
+  tone: Tone;
   name: string;
   tagline: string;
   period: string;
   url: string;
   repo?: string;
-  /** Bento footprint on large screens. */
-  size: "hero" | "tall" | "wide" | "regular";
   badge?: string;
   summary: string;
   stats?: { label: string; value: string }[];
@@ -33,11 +35,11 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: "pathpilot",
+    tone: "sky",
     name: "PathPilot AI",
     tagline: "Career readiness intelligence platform",
     period: "Jun – Aug 2026",
     url: "https://pathpilot.kreesh.me",
-    size: "hero",
     badge: "Featured",
     summary:
       "One score for how job-ready a student is, and a plan to raise it. Seven ML models grade resumes and predict ATS fit, salary and roles; Gemini turns those numbers into coaching. The hard part was making a three-service AI system feel simple enough to use every day.",
@@ -96,12 +98,12 @@ export const projects: Project[] = [
   },
   {
     slug: "sudoku",
+    tone: "sage",
     name: "Sudoku Together",
     tagline: "Real-time co-op Sudoku",
     period: "Dec 2026",
     url: "https://sudoku.kreesh.me",
     repo: "https://github.com/Krishshah23/Sudoku-together",
-    size: "tall",
     badge: "New",
     summary:
       "Solve the same Sudoku board with up to three friends in real time. The server owns the solution and validates every move over WebSockets, so the shared timer, score and mistakes always agree.",
@@ -123,11 +125,11 @@ export const projects: Project[] = [
   },
   {
     slug: "brainbrew",
+    tone: "lav",
     name: "BrainBrew",
     tagline: "Multiplayer gamified learning",
     period: "Jan – Mar 2026",
     url: "https://brainbrew.kreesh.me",
-    size: "wide",
     summary:
       "Quiz battles that made studying competitive: 260+ users and 1,000+ quiz attempts in the first 48 hours. Real-time battles, XP progression, adaptive difficulty and topic-wise analytics.",
     stats: [
@@ -152,12 +154,12 @@ export const projects: Project[] = [
   },
   {
     slug: "intervyuh",
+    tone: "sand",
     name: "Intervyuh",
     tagline: "Interview journal for students",
     period: "Sep 2026",
     url: "https://intervyuh.kreesh.me",
     repo: "https://github.com/Krishshah23/Intervyuh",
-    size: "regular",
     summary:
       "A journal that turns interview reflections into patterns. Log an interview in a couple of minutes, note what went well and what didn't, and recurring weaknesses surface on their own.",
     highlights: [
@@ -180,11 +182,11 @@ export const projects: Project[] = [
   },
   {
     slug: "crictalx",
+    tone: "rose",
     name: "Crictalx",
     tagline: "Fantasy cricket prediction platform",
     period: "Feb – Jun 2026",
     url: "https://crictalx.kreesh.me",
-    size: "regular",
     summary:
       "Fantasy cricket predictions where you stake points on how sure you are. Automated polls, live scoring, streaks and leaderboards kept people coming back match after match.",
     highlights: [
@@ -204,11 +206,11 @@ export const projects: Project[] = [
   },
   {
     slug: "spicegarden",
+    tone: "peach",
     name: "SpiceGarden",
     tagline: "Restaurant management website",
     period: "Apr 2026",
     url: "https://spicegarden.kreesh.me",
-    size: "regular",
     summary:
       "A multi-page restaurant site with menu browsing, reservations, customer profiles and database integration, built without a framework in plain HTML, CSS and JavaScript.",
     highlights: [
@@ -227,5 +229,5 @@ export const projects: Project[] = [
   },
 ];
 
-/** Hosts pinged by the hero's live-status card. */
+/** Hosts pinged for the hero's live-status line. */
 export const liveSystems = projects.map((p) => ({ name: p.name, host: p.url.replace("https://", ""), href: p.url }));
