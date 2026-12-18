@@ -113,6 +113,32 @@ body {
   [data-theme="dark"] .card-interactive:hover {
     box-shadow: 0 12px 32px -18px rgba(0, 0, 0, 0.8);
   }
+  /* Cursor spotlight; --mx/--my are set by <Spotlight /> */
+  .card-interactive::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--color-accent-dim), transparent 65%);
+  }
+  .card-interactive:hover::before { opacity: 1; }
+
+  /* Dotted grid + warm glow behind the hero, faded out at the edges */
+  .hero-backdrop {
+    position: absolute;
+    inset: 0 0 -10% 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 30% 20%, var(--color-accent-dim), transparent 70%),
+      radial-gradient(circle, var(--color-border-hover) 1px, transparent 1.2px) 0 0 / 22px 22px;
+    mask-image: radial-gradient(80% 70% at 50% 30%, #000 30%, transparent 100%);
+    -webkit-mask-image: radial-gradient(80% 70% at 50% 30%, #000 30%, transparent 100%);
+    opacity: 0.7;
+  }
 
   .chip {
     display: inline-flex;

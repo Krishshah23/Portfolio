@@ -2,6 +2,7 @@
 
 import { notes } from "@/data/site";
 import SR from "./ui/ScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 
 // Bento footprint per note on large screens (3-column grid).
 const spans = ["lg:col-span-2", "", "", "", "", "md:col-span-2 lg:col-span-3"];
@@ -10,13 +11,12 @@ export default function Notes() {
   return (
     <section id="notes" className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <SR>
-          <span className="eyebrow">Building notes</span>
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-[-0.035em] text-text leading-tight mt-2">
-            Lessons from shipping
-          </h2>
-          <p className="text-[14px] text-text-secondary mt-2 mb-8">Things I learned by watching real users, not by reading.</p>
-        </SR>
+        <SectionHeader
+          index="03"
+          eyebrow="Notes"
+          title="What real users taught me"
+          description="Mostly from Crictalx, where I could watch the same people play week after week. Engineering lessons live on each project."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-4">
           {notes.map((n, i) => {

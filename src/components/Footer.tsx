@@ -8,7 +8,10 @@ export default function Footer() {
         <div>
           <p className="text-[15px] font-semibold text-text">Krish Shah</p>
           <p className="text-[13px] text-text-muted mt-1">Built with Next.js, Tailwind CSS and Framer Motion.</p>
-          <p className="text-[12px] text-text-muted mt-4">© {new Date().getFullYear()} Krish Shah</p>
+          <p className="text-[12px] text-text-muted mt-4">
+            © {new Date().getFullYear()} Krish Shah ·{" "}
+            <a href="#" className="hover:text-accent transition-colors">Back to top ↑</a>
+          </p>
         </div>
         <div className="grid grid-cols-2 gap-x-12 gap-y-2 text-[13px]">
           <div>

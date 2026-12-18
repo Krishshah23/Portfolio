@@ -21,7 +21,7 @@ Almost all text lives in two data files; the components only lay it out.
 | What | File |
 | --- | --- |
 | Projects (cards, details dialog, live-status list, footer) | `src/data/projects.ts` |
-| Profile, stats, experience, education, stack, notes, contact | `src/data/site.ts` |
+| Profile and headline, stats, experience, timeline, education, stack, notes, contact | `src/data/site.ts` |
 | Project screenshots | `public/projects/<slug>/` |
 | Résumé (served at `/Krish_Shah_Resume.pdf`) | `public/Krish_Shah_Resume.pdf` |
 | SEO metadata, canonical URL | `src/app/layout.tsx`, `src/app/robots.ts`, `src/app/sitemap.ts` |

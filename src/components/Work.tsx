@@ -6,6 +6,7 @@ import { AnimatePresence } from "framer-motion";
 import { projects, type Project } from "@/data/projects";
 import { statusDot, statusLabel } from "@/hooks/useSystemStatus";
 import SR from "./ui/ScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 import ProjectDialog from "./ProjectDialog";
 import { useStatus } from "./StatusProvider";
 
@@ -107,19 +108,12 @@ export default function Work() {
   return (
     <section id="work" className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <SR>
-          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-3 mb-8">
-            <div>
-              <span className="eyebrow">Selected work</span>
-              <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-[-0.035em] text-text leading-tight mt-2">
-                Things I&apos;ve built and shipped
-              </h2>
-            </div>
-            <p className="text-[14px] text-text-secondary max-w-sm">
-              All six are live. Open any card for screenshots, features and what I learned.
-            </p>
-          </div>
-        </SR>
+        <SectionHeader
+          index="01"
+          eyebrow="Selected work"
+          title="Six products, all running in production"
+          description="Every one of these is live right now. Open a card for screenshots, how it's built and what I learned."
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[minmax(300px,auto)] gap-3 md:gap-4">
           {projects.map((p, i) => (

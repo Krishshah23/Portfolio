@@ -1,18 +1,19 @@
 "use client";
 
-import { certifications, education, experience, principles, stack } from "@/data/site";
+import { certifications, education, experience, journey, principles, stack } from "@/data/site";
 import SR from "./ui/ScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 
 export default function About() {
   return (
     <section id="experience" className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <SR>
-          <span className="eyebrow">Experience &amp; skills</span>
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-[-0.035em] text-text leading-tight mt-2 mb-8">
-            Where I&apos;ve worked and what I use
-          </h2>
-        </SR>
+        <SectionHeader
+          index="02"
+          eyebrow="Experience"
+          title="From client work to my own products"
+          description="Freelancing taught me to deliver on someone else's deadline. My own projects taught me what happens after launch."
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4">
           {/* Freelance */}
@@ -51,15 +52,30 @@ export default function About() {
             </div>
           </SR>
 
-          {/* Education */}
+          {/* Education + certifications */}
           <SR delay={0.05} className="lg:col-span-5 h-full">
             <div className="card p-6 md:p-8 h-full flex flex-col">
-              <span className="eyebrow">Education</span>
+              <div className="flex items-start justify-between gap-4">
+                <span className="eyebrow">Education</span>
+                <span className="text-[12px] font-mono text-text-muted">{education.period}</span>
+              </div>
               <h3 className="text-[22px] font-bold tracking-[-0.02em] text-text mt-2 leading-snug">{education.degree}</h3>
-              <p className="text-[14px] text-text-secondary mt-1">{education.school}</p>
-              <div className="mt-auto pt-6 flex items-end justify-between">
-                <span className="text-[13px] text-text-muted">{education.place}</span>
-                <span className="text-[28px] font-bold text-text leading-none tracking-[-0.03em]">{education.period}</span>
+              <p className="text-[14px] text-text-secondary mt-1">
+                {education.school} · {education.place}
+              </p>
+              <div className="mt-6 pt-5 border-t border-border">
+                <span className="eyebrow">Certifications</span>
+                <ul className="mt-3 space-y-3">
+                  {certifications.map((c) => (
+                    <li key={c.name} className="flex gap-2.5">
+                      <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-accent shrink-0" aria-hidden />
+                      <div>
+                        <div className="text-[14px] font-medium text-text leading-snug">{c.name}</div>
+                        <div className="text-[12px] text-text-muted mt-0.5">{c.issuer}</div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </SR>
@@ -83,18 +99,28 @@ export default function About() {
             </div>
           </SR>
 
-          {/* Certifications */}
+          {/* Journey */}
           <SR delay={0.05} className="lg:col-span-5 h-full">
             <div className="card p-6 md:p-8 h-full">
-              <span className="eyebrow">Certifications</span>
-              <ul className="mt-5 space-y-3">
-                {certifications.map((c) => (
-                  <li key={c.name} className="rounded-2xl bg-bg-panel border border-border p-4">
-                    <div className="text-[11px] text-text-muted uppercase tracking-wider">{c.issuer}</div>
-                    <div className="text-[14px] font-medium text-text leading-snug mt-1">{c.name}</div>
+              <span className="eyebrow">Timeline</span>
+              <ol className="mt-5 relative">
+                <span className="absolute left-[3px] top-2 bottom-2 w-px bg-border" aria-hidden />
+                {journey.map((j, i) => (
+                  <li key={j.title} className="relative pl-6 pb-4 last:pb-0">
+                    <span
+                      className={`absolute left-0 top-[7px] w-[7px] h-[7px] rounded-full ring-4 ring-bg-elevated ${
+                        i === journey.length - 1 ? "bg-accent" : "bg-border-hover"
+                      }`}
+                      aria-hidden
+                    />
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-[11px] font-mono text-text-muted w-[62px] shrink-0">{j.date}</span>
+                      <span className="text-[14px] font-medium text-text">{j.title}</span>
+                    </div>
+                    <p className="text-[12.5px] text-text-secondary leading-snug mt-0.5 pl-[74px]">{j.detail}</p>
                   </li>
                 ))}
-              </ul>
+              </ol>
             </div>
           </SR>
 

@@ -76,30 +76,36 @@ function LiveSystemsCard() {
 
 export default function Hero() {
   return (
-    <section className="pt-24 md:pt-28 pb-6">
-      <div className="max-w-6xl mx-auto px-4 md:px-6">
+    <section className="relative pt-24 md:pt-28 pb-6">
+      <div aria-hidden className="hero-backdrop" />
+      <div className="relative max-w-6xl mx-auto px-4 md:px-6">
         <div className="grid grid-cols-2 lg:grid-cols-12 gap-3 md:gap-4">
           {/* Intro */}
           <motion.div {...rise(0.05)} className="col-span-2 lg:col-span-8 lg:row-span-2">
             <div className="card p-6 md:p-9 h-full flex flex-col">
-              <div className="flex items-center gap-4 mb-6">
+              <div className="flex items-center gap-4 mb-8">
                 <Image
                   src={profile.photo}
                   alt={profile.name}
                   width={128}
                   height={128}
                   priority
-                  className="w-14 h-14 md:w-16 md:h-16 rounded-full object-cover border border-border"
+                  className="w-12 h-12 md:w-14 md:h-14 rounded-full object-cover border border-border"
                   style={{ objectPosition: "50% 20%" }}
                 />
-                <div>
-                  <p className="text-[12px] md:text-[13px] font-medium text-accent">{profile.role}</p>
-                  <p className="text-[12px] text-text-muted">{profile.location}</p>
+                <div className="min-w-0">
+                  <p className="text-[15px] md:text-[16px] font-semibold text-text leading-tight">{profile.name}</p>
+                  <p className="text-[12px] md:text-[13px] text-text-muted mt-0.5">
+                    {profile.role} · {profile.location} · <LocalTime /> {profile.timezone}
+                  </p>
                 </div>
               </div>
 
-              <h1 className="text-[clamp(2.5rem,6vw,4.25rem)] font-bold leading-[1] tracking-[-0.04em] text-text mb-6">
-                Krish Shah
+              <h1 className="text-[clamp(2.1rem,5.2vw,3.75rem)] font-bold leading-[1.05] tracking-[-0.035em] text-text mb-6 max-w-[16ch] text-balance">
+                <span className="sr-only">{profile.name}: </span>
+                {profile.headline.before}{" "}
+                <span className="text-accent">{profile.headline.highlight}</span>
+                {profile.headline.after}
               </h1>
 
               <p className="text-[16px] md:text-[17px] text-text-secondary leading-[1.7] max-w-2xl">{profile.intro}</p>
@@ -140,17 +146,6 @@ export default function Hero() {
             </motion.div>
           ))}
 
-          {/* Local time */}
-          <motion.div {...rise(0.33)} className="col-span-1 lg:col-span-3">
-            <div className="card p-5 h-full">
-              <div className="text-[30px] md:text-[34px] font-bold tracking-[-0.03em] text-text leading-none">
-                <LocalTime />
-              </div>
-              <div className="text-[12px] text-text-muted mt-2">
-                in Ahmedabad · {profile.timezone}
-              </div>
-            </div>
-          </motion.div>
         </div>
       </div>
     </section>

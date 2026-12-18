@@ -8,20 +8,34 @@ export const RESUME_PATH = "/Krish_Shah_Resume.pdf";
 
 export const profile = {
   name: "Krish Shah",
-  role: "Computer Science Student · Full-Stack Developer",
+  role: "CS student · Full-stack developer",
+  /** Hero headline; the part in highlight gets the accent colour. */
+  headline: { before: "I build products and ship them to", highlight: "real users", after: "." },
   intro:
-    "I'm a third-year CS student, though most of what I know came from building outside of class. In 2026 I shipped a gamified study app, a fantasy cricket platform, an AI career-readiness tool, an interview journal and a real-time co-op game, after delivering 30+ freelance projects for other CS students.",
-  focus: "I care most about how people use a product, and how the system underneath holds up once they do.",
+    "Third-year Computer Science student in Ahmedabad. In 2026 I took six apps from idea to production, from an ML-powered career platform to a real-time co-op game, after delivering 30+ freelance projects for other CS students.",
+  focus: "I care about two things: how people actually use a product, and whether the system underneath holds up once they do.",
   seeking: "software development internship",
   location: "Ahmedabad, India",
-  timezone: "GMT+5:30",
+  timezone: "IST",
   photo: "/profile.webp",
 };
 
 export const quickStats = [
-  { value: "6", label: "products live" },
-  { value: "30+", label: "freelance projects" },
-  { value: "260+", label: "users in 48h (BrainBrew)" },
+  { value: "6", label: "apps live in production" },
+  { value: "30+", label: "freelance projects delivered" },
+  { value: "260+", label: "BrainBrew users in 48 hours" },
+  { value: "100+", label: "PathPilot AI users" },
+];
+
+/** The 2025–26 story, oldest first. Shown as a timeline in the About section. */
+export const journey = [
+  { date: "May 2025", title: "Freelancing", detail: "Started building software for CS students abroad" },
+  { date: "Jan 2026", title: "BrainBrew", detail: "260+ users in the first 48 hours" },
+  { date: "Feb 2026", title: "Crictalx", detail: "First version: one Flask route, hardcoded polls" },
+  { date: "Apr 2026", title: "SpiceGarden", detail: "Five pages, no framework" },
+  { date: "Jun 2026", title: "PathPilot AI", detail: "Three services, seven ML models" },
+  { date: "Sep 2026", title: "Intervyuh", detail: "Interview journal that surfaces recurring weaknesses" },
+  { date: "Dec 2026", title: "Sudoku Together", detail: "Real-time co-op over WebSockets" },
 ];
 
 export const experience = {
@@ -68,42 +82,46 @@ export const principles = [
   { title: "Scoring is infrastructure", body: "Ranking and scoring logic is the backbone of Crictalx and BrainBrew, not a feature bolted on later." },
 ];
 
+/*
+ * Product lessons. Most come from Crictalx because it is the project where I could
+ * watch the same users week after week; engineering lessons live on each project.
+ */
 export const notes = [
   {
-    title: "Interfaces should be self-explanatory",
-    body: "Early Crictalx relied on written guides to explain each feature. Adoption stayed flat until I redesigned the flow to be self-evident, which roughly tripled usage.",
+    title: "If it needs a guide, it isn't finished",
+    body: "Early Crictalx explained each feature with written guides. Adoption stayed flat until I redesigned the flow to be self-evident, and usage roughly tripled.",
     tag: "user behaviour",
     source: "Crictalx v1.0 · Mar 2026",
   },
   {
-    title: "Engagement needs stakes, not just rewards",
-    body: "Rewards on their own had little effect on how people played Crictalx. Confidence scoring, where users stake points on how sure they are, measurably increased engagement.",
+    title: "Stakes beat rewards",
+    body: "Rewards on their own barely changed how people played. Letting them stake points on how sure they were of each prediction measurably increased engagement.",
     tag: "engagement",
     source: "Crictalx · 2026",
   },
   {
-    title: "Early feedback beats early polish",
-    body: "The first Crictalx was a single Flask route with hardcoded polls. Friends used it daily, and that real usage taught me more than upfront planning would have.",
-    tag: "iteration",
-    source: "Crictalx v0.1 · Feb 2026",
-  },
-  {
-    title: "Continuity outperforms novelty",
-    body: "A streak counter raised Crictalx's daily return rate more than any single feature. People came back to keep a habit going.",
+    title: "Habits beat features",
+    body: "A streak counter raised the daily return rate more than any new feature. People came back to keep something going.",
     tag: "retention",
     source: "Crictalx v1.3 · May 2026",
   },
   {
-    title: "Schemas should follow real data",
-    body: "I tried to finalise the database schema before writing code, then rewrote it three times anyway. Now I start minimal and refactor once real patterns show up.",
-    tag: "engineering",
-    source: "Crictalx v2.0 · 2026",
+    title: "Fast feedback beats new features",
+    body: "Predictions only felt worth making once scores updated during the match instead of after it. A small backend change did more for engagement than anything I added.",
+    tag: "feedback loops",
+    source: "Crictalx · 2026",
   },
   {
-    title: "User friction is a roadmap",
-    body: "Share cards, reward boosts and the analytics dashboard all came from specific user complaints. Direct feedback beat planning sessions for prioritisation.",
+    title: "Ship it rough, then watch",
+    body: "The first Crictalx was one Flask route with hardcoded polls. Friends used it daily, and that taught me more than any upfront planning would have.",
+    tag: "iteration",
+    source: "Crictalx v0.1 · Feb 2026",
+  },
+  {
+    title: "Complaints are a roadmap",
+    body: "Share cards, reward boosts and the analytics dashboard all started as specific user complaints. Direct feedback prioritised better than planning sessions did.",
     tag: "product",
-    source: "All projects",
+    source: "Across projects",
   },
 ];
 

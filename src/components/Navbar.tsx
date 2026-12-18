@@ -15,6 +15,29 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [active, setActive] = useState<string | null>(null);
+
+  // Highlight the nav link for the section that crosses the upper part of the viewport.
+  useEffect(() => {
+    const sections = links
+      .map((l) => document.querySelector<HTMLElement>(l.href))
+      .filter((el): el is HTMLElement => el !== null);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(`#${e.target.id}`);
+        }
+      },
+      { rootMargin: "-35% 0px -60% 0px" },
+    );
+    sections.forEach((s) => io.observe(s));
+    const onTop = () => window.scrollY < 200 && setActive(null);
+    window.addEventListener("scroll", onTop, { passive: true });
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onTop);
+    };
+  }, []);
 
   useEffect(() => {
     const h = () => setScrolled(window.scrollY > 30);
@@ -55,7 +78,10 @@ export default function Navbar() {
           <nav aria-label="Primary" className="hidden md:flex items-center gap-0.5">
             {links.map((l) => (
               <a key={l.label} href={l.href}
-                className="px-3 py-1.5 rounded-full text-[13px] text-text-secondary hover:text-text hover:bg-bg-hover transition-colors">
+                aria-current={active === l.href ? "location" : undefined}
+                className={`px-3 py-1.5 rounded-full text-[13px] transition-colors ${
+                  active === l.href ? "text-text bg-bg-hover" : "text-text-secondary hover:text-text hover:bg-bg-hover"
+                }`}>
                 {l.label}
               </a>
             ))}

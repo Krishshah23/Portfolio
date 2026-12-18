@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { channels, currently, RESUME_PATH } from "@/data/site";
 import SR from "./ui/ScrollReveal";
+import SectionHeader from "./ui/SectionHeader";
 
 // Web3Forms public access key: safe to ship, it only allows sending to the owner's inbox.
 const WEB3FORMS_KEY = "66a38b50-a87d-4364-ab53-291c24dbb149";
@@ -45,12 +46,12 @@ export default function Contact() {
   return (
     <section id="contact" className="py-16 md:py-24">
       <div className="max-w-6xl mx-auto px-4 md:px-6">
-        <SR>
-          <span className="eyebrow">Contact</span>
-          <h2 className="text-[clamp(1.75rem,4vw,2.75rem)] font-bold tracking-[-0.035em] text-text leading-tight mt-2 mb-8">
-            Let&apos;s talk
-          </h2>
-        </SR>
+        <SectionHeader
+          index="04"
+          eyebrow="Contact"
+          title="Let's build something"
+          description="I'm looking for a software development internship. Questions about anything on this page are welcome too."
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-3 md:gap-4">
           {/* Form */}

@@ -40,7 +40,7 @@ export const projects: Project[] = [
     size: "hero",
     badge: "Featured",
     summary:
-      "Unifies resume quality, role readiness, interview practice and live job tracking into one student workflow. The hard part was making multi-service AI feel simple and trustworthy in daily use, not just technically impressive.",
+      "One score for how job-ready a student is, and a plan to raise it. Seven ML models grade resumes and predict ATS fit, salary and roles; Gemini turns those numbers into coaching. The hard part was making a three-service AI system feel simple enough to use every day.",
     stats: [
       { label: "Users", value: "100+" },
       { label: "Resumes analyzed", value: "100+" },
@@ -104,7 +104,7 @@ export const projects: Project[] = [
     size: "tall",
     badge: "New",
     summary:
-      "Classic Sudoku with a co-op mode: up to four friends solve the same board at once over WebSockets, with a shared timer, score and mistake counter.",
+      "Solve the same Sudoku board with up to three friends in real time. The server owns the solution and validates every move over WebSockets, so the shared timer, score and mistakes always agree.",
     highlights: [
       "Server holds the solution and validates every move",
       "One engine (generator, solver, rules) shared by browser and server",
@@ -113,6 +113,8 @@ export const projects: Project[] = [
       "Undo only reverts your own moves; dropped connections rejoin automatically",
       "Notes, hints, pause, and full keyboard control",
     ],
+    lesson:
+      "Real-time co-op is mostly about the unhappy paths. The server pauses the clock when a room empties, keeps empty rooms for two hours so players can come back, and heartbeats every connection so dead ones behind proxies get dropped.",
     tech: ["Node.js", "WebSockets (ws)", "JavaScript", "HTML", "CSS"],
     screenshots: [
       { src: "/projects/sudoku/game.png", label: "Solo game", caption: "Board, number pad with remaining counts, notes and hints" },
@@ -127,7 +129,7 @@ export const projects: Project[] = [
     url: "https://brainbrew.kreesh.me",
     size: "wide",
     summary:
-      "A multiplayer quiz platform with real-time battles, XP progression, adaptive learning and topic-wise analytics. Built to make studying competitive.",
+      "Quiz battles that made studying competitive: 260+ users and 1,000+ quiz attempts in the first 48 hours. Real-time battles, XP progression, adaptive difficulty and topic-wise analytics.",
     stats: [
       { label: "Users in 48h", value: "260+" },
       { label: "Quiz attempts", value: "1,000+" },
@@ -157,7 +159,7 @@ export const projects: Project[] = [
     repo: "https://github.com/Krishshah23/Intervyuh",
     size: "regular",
     summary:
-      "Log every interview in a couple of minutes, reflect on what went well and what didn't, and let recurring weaknesses surface on their own over time.",
+      "A journal that turns interview reflections into patterns. Log an interview in a couple of minutes, note what went well and what didn't, and recurring weaknesses surface on their own.",
     highlights: [
       "Dashboard with key stats, recent interviews and a rotating insight",
       "Performance trend chart and average scores",
@@ -166,6 +168,8 @@ export const projects: Project[] = [
       "Search, filter, sort and CSV export of your history",
       "JWT auth with bcrypt, light/dark mode, mobile bottom nav",
     ],
+    lesson:
+      "Most of the final fixes were deployment, not features: a Node DNS SRV lookup failure when connecting to MongoDB from Windows, and client-side routes that 404'd on Vercel until I added an SPA rewrite.",
     tech: ["React", "Vite", "Tailwind CSS", "Recharts", "Node.js", "Express", "MongoDB", "JWT"],
     screenshots: [
       { src: "/projects/intervyuh/dashboard.png", label: "Dashboard", caption: "Stats, recent interviews and checklist (demo data)" },
@@ -182,7 +186,7 @@ export const projects: Project[] = [
     url: "https://crictalx.kreesh.me",
     size: "regular",
     summary:
-      "Automated poll generation, prediction workflows and secure admin controls, with confidence-based scoring, streaks, leaderboards and rewards driving engagement.",
+      "Fantasy cricket predictions where you stake points on how sure you are. Automated polls, live scoring, streaks and leaderboards kept people coming back match after match.",
     highlights: [
       "Automated poll generation and prediction workflows",
       "Confidence-based scoring: users stake points on how sure they are",
@@ -190,7 +194,7 @@ export const projects: Project[] = [
       "Secure admin controls for teams, questions and results",
     ],
     lesson:
-      "Predictions only felt worth making once scoring updated instantly instead of after the match. A small backend change beat any new feature.",
+      "I tried to finalise the database schema before writing any code, then rewrote it three times anyway. Now I start minimal and refactor once real data patterns show up.",
     tech: ["Flask", "Python", "REST APIs", "SQLite"],
     screenshots: [
       { src: "/projects/crictalx/Dashboard_1.png", label: "Dashboard" },
@@ -206,7 +210,7 @@ export const projects: Project[] = [
     url: "https://spicegarden.kreesh.me",
     size: "regular",
     summary:
-      "Responsive restaurant management app with menu browsing, reservation workflows and database integration, built with plain HTML, CSS and JavaScript.",
+      "A multi-page restaurant site with menu browsing, reservations, customer profiles and database integration, built without a framework in plain HTML, CSS and JavaScript.",
     highlights: [
       "Multi-page site: menu, reservations, gallery, about and contact",
       "Reservation workflow and customer profiles",
