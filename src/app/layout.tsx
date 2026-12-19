@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Figtree, JetBrains_Mono, Source_Serif_4 } from "next/font/google";
 import { Providers } from "./providers";
 import "./globals.css";
 
-// Headings: variable weight plus optical size, so large titles get tighter, display-cut letterforms.
-const bricolage = Bricolage_Grotesque({
+// Headings: a book serif with an optical-size axis, so large titles use the finer display cut.
+const heading = Source_Serif_4({
   subsets: ["latin"],
   axes: ["opsz"],
-  variable: "--font-bricolage",
+  variable: "--font-heading",
   display: "swap",
 });
 
@@ -15,6 +15,14 @@ const bricolage = Bricolage_Grotesque({
 const figtree = Figtree({
   subsets: ["latin"],
   variable: "--font-figtree",
+  display: "swap",
+});
+
+// Only for domains and timings in the live projects panel
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -59,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${heading.variable} ${figtree.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{

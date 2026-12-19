@@ -93,7 +93,7 @@ export default function Contact() {
           </div>
 
           {/* Channels */}
-          <div className="tone tone-sky rounded-[28px] lg:col-span-5 p-3 sm:p-4">
+          <div className="tone tone-sky elevated rounded-[24px] lg:col-span-5 p-3 sm:p-4">
             <ul>
               {channels.map((c) => (
                 <li key={c.label}>

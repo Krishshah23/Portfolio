@@ -2,7 +2,7 @@
 
 /*
  * Soft colour theme: warm paper background, soft ink text, and muted pastel
- * blocks ("tones") that give each project its own colour. Bricolage Grotesque
+ * blocks ("tones") that give each project its own colour. Source Serif 4
  * for headings, Figtree for reading. Nothing moves; hovers only change colour.
  */
 :root {
@@ -30,6 +30,12 @@
   --tone-rose-bg: #f2dade;
   --tone-rose-fg: #4a2230;
   --chip-on-tone: rgba(255, 255, 255, 0.55);
+
+  /* Depth: cards sit on the paper with a hairline edge and a soft, low shadow. */
+  --color-surface: #fcfaf6;
+  --ring-card: rgba(38, 35, 30, 0.08);
+  --shadow-card: 0 1px 2px rgba(38, 35, 30, 0.04), 0 14px 34px -22px rgba(38, 35, 30, 0.28);
+  --glow: rgba(243, 220, 203, 0.8);
 }
 
 [data-theme="dark"] {
@@ -57,6 +63,11 @@
   --tone-rose-bg: #3a2329;
   --tone-rose-fg: #f2dade;
   --chip-on-tone: rgba(255, 255, 255, 0.07);
+
+  --color-surface: #211f1b;
+  --ring-card: rgba(255, 255, 255, 0.06);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 18px 40px -26px rgba(0, 0, 0, 0.7);
+  --glow: rgba(58, 42, 32, 0.6);
 }
 
 @theme inline {
@@ -69,8 +80,10 @@
   --color-success: var(--color-success);
   --color-warning: var(--color-warning);
   --color-danger: var(--color-danger);
+  --color-surface: var(--color-surface);
   --font-sans: var(--font-figtree);
-  --font-display: var(--font-bricolage);
+  --font-display: var(--font-heading);
+  --font-mono: var(--font-mono);
 }
 
 html {
@@ -80,7 +93,10 @@ html {
 }
 
 body {
-  background: var(--color-bg);
+  /* A faint warm light at the top of the page; static, nothing moves. */
+  background:
+    radial-gradient(1000px 460px at 50% -160px, var(--glow), transparent 70%),
+    var(--color-bg);
   color: var(--color-text);
   font-family: var(--font-figtree), system-ui, sans-serif;
   line-height: 1.6;
@@ -98,9 +114,9 @@ body {
 
 @layer components {
   .display {
-    font-family: var(--font-bricolage), system-ui, sans-serif;
+    font-family: var(--font-heading), Georgia, serif;
     font-weight: 600;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
   }
 
   /* Small label above headings and on cards */
@@ -129,10 +145,106 @@ body {
   .tone-soft { color: var(--tone-soft); }
   .tone .eyebrow { color: var(--tone-soft); }
 
-  /* Neutral card */
+  /* Neutral card: a lighter sheet on the paper, with a hairline edge */
   .card {
-    background: var(--color-bg-subtle);
-    border-radius: 28px;
+    background: var(--color-surface);
+    border-radius: 24px;
+    box-shadow: 0 0 0 1px var(--ring-card), var(--shadow-card);
+  }
+
+  /* Coloured (tone) card with the same edge and shadow, plus a faint top highlight */
+  .elevated {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      0 0 0 1px color-mix(in srgb, var(--tone-fg, var(--color-text)) 9%, transparent),
+      var(--shadow-card);
+  }
+  [data-theme="dark"] .elevated {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 0 0 1px rgba(255, 255, 255, 0.05),
+      var(--shadow-card);
+  }
+
+  /* Frosted sticky header */
+  .glass {
+    background: color-mix(in srgb, var(--color-bg) 78%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4);
+  }
+
+  /*
+   * Dark ink panel (the live projects card). It re-maps the text and status
+   * colours so the usual utilities read correctly on the dark background.
+   */
+  .panel-ink {
+    --color-text: #f2ede3;
+    --color-text-secondary: #cbc3b5;
+    --color-text-muted: #a0988a;
+    --color-rule: rgba(255, 255, 255, 0.08);
+    --color-success: #8fcf89;
+    --color-warning: #e6b45e;
+    --color-danger: #f08a7e;
+    --color-focus: #9cc0e6;
+    background: #221f1b;
+    color: var(--color-text);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      0 1px 2px rgba(38, 35, 30, 0.2),
+      0 34px 64px -34px rgba(38, 35, 30, 0.6);
+  }
+  [data-theme="dark"] .panel-ink {
+    background: #25231f;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 0 0 1px rgba(255, 255, 255, 0.07),
+      0 34px 64px -34px rgba(0, 0, 0, 0.8);
+  }
+  .panel-list {
+    background: rgba(255, 255, 255, 0.035);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+  .panel-list > li + li {
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .panel-row {
+    transition: background-color 150ms;
+  }
+  .panel-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  /* Browser-window frame around project screenshots */
+  .frame {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--color-surface);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--tone-fg, var(--color-text)) 12%, transparent),
+      0 30px 54px -30px rgba(38, 35, 30, 0.5);
+  }
+  .frame-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 12px;
+    background: color-mix(in srgb, var(--color-surface) 90%, var(--tone-fg, var(--color-text)));
+    border-bottom: 1px solid color-mix(in srgb, var(--tone-fg, var(--color-text)) 10%, transparent);
+  }
+  .frame-bar > i {
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tone-fg, var(--color-text)) 20%, transparent);
+  }
+  .frame-url {
+    margin-left: 10px;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 11.5px;
+    color: color-mix(in srgb, var(--tone-fg, var(--color-text)) 60%, transparent);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .btn {
@@ -157,6 +269,10 @@ body {
   .btn-primary {
     background: var(--color-text);
     color: var(--color-bg);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.14),
+      0 1px 2px rgba(0, 0, 0, 0.18),
+      0 8px 18px -10px rgba(0, 0, 0, 0.45);
   }
   .btn-primary:hover {
     background: color-mix(in srgb, var(--color-text) 82%, var(--color-bg));
@@ -169,11 +285,11 @@ body {
     background: color-mix(in srgb, var(--tone-fg) 82%, var(--tone-bg));
   }
   .btn-outline {
-    box-shadow: inset 0 0 0 1.5px currentColor;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
   }
   .btn-outline:hover,
   .icon-btn:hover {
-    background: color-mix(in srgb, currentColor 9%, transparent);
+    background: color-mix(in srgb, currentColor 7%, transparent);
   }
 
   .icon-btn {
@@ -196,12 +312,15 @@ body {
     font-weight: 500;
     background: var(--color-bg-subtle);
   }
-  .tone .chip,
-  .card .chip {
+  .tone .chip {
     background: var(--chip-on-tone);
   }
+  .card .chip {
+    background: var(--color-bg);
+    box-shadow: inset 0 0 0 1px var(--ring-card);
+  }
   [data-theme="dark"] .card .chip {
-    background: rgba(255, 255, 255, 0.06);
+    background: rgba(255, 255, 255, 0.05);
   }
 
   .dot {

@@ -9,13 +9,15 @@ const GIVE_UP_AFTER_MS = 120000; // Crictalx's cold start was measured at ~72s
 
 /**
  * Pings each URL once on mount. Requests are `no-cors`, so we only learn whether
- * the host answered, which is all we need. Side effect: sleeping free-tier apps
- * start waking before the visitor clicks through.
+ * the host answered (and how long it took), which is all we need. Side effect:
+ * sleeping free-tier apps start waking before the visitor clicks through.
  */
 export function useSystemStatus(urls: string[]) {
   const [status, setStatus] = useState<Record<string, SystemStatus>>(() =>
     Object.fromEntries(urls.map((u) => [u, "checking" as SystemStatus]))
   );
+  // Round-trip time in ms for each host that answered, measured from this browser.
+  const [latency, setLatency] = useState<Record<string, number>>({});
   const key = urls.join("|");
 
   useEffect(() => {
@@ -32,8 +34,12 @@ export function useSystemStatus(urls: string[]) {
       controllers.push(ctrl);
       timers.push(setTimeout(() => set(url, "waking", "checking"), SLOW_AFTER_MS));
       timers.push(setTimeout(() => ctrl.abort(), GIVE_UP_AFTER_MS));
+      const started = performance.now();
       fetch(url, { mode: "no-cors", cache: "no-store", signal: ctrl.signal })
-        .then(() => set(url, "up"))
+        .then(() => {
+          if (!cancelled) setLatency((prev) => ({ ...prev, [url]: Math.round(performance.now() - started) }));
+          set(url, "up");
+        })
         .catch(() => set(url, "down"));
     }
 
@@ -44,7 +50,7 @@ export function useSystemStatus(urls: string[]) {
     };
   }, [key]);
 
-  return status;
+  return { status, latency };
 }
 
 export const statusDot: Record<SystemStatus, string> = {

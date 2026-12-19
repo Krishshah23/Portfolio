@@ -43,7 +43,7 @@ descriptions in the data files in sync with it.
 
 ## Design
 
-Soft colour theme: a warm paper background with muted pastel blocks. Headings are set in Bricolage Grotesque
+Soft colour theme: a warm paper background with muted pastel blocks. Headings are set in Source Serif 4
 and body text in Figtree, both loaded with `next/font/google`. Each project has its own colour (`tone` in
 `src/data/projects.ts`: peach, sky, sage, sand, lav or rose). Nothing moves on scroll; hovers only change colour.
 All colours are CSS variables in `src/app/globals.css`; dark mode swaps them via `data-theme="dark"` on

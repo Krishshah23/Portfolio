@@ -108,7 +108,7 @@ export default function About() {
         <h3 className="display text-[26px] md:text-[30px] mt-16 md:mt-20">How I build</h3>
         <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5">
           {principles.map((p, i) => (
-            <div key={p.title} className={`tone ${principleTones[i % principleTones.length]} rounded-[24px] p-6`}>
+            <div key={p.title} className={`tone ${principleTones[i % principleTones.length]} elevated rounded-[24px] p-6`}>
               <h4 className="display text-[20px] leading-[1.2]">{p.title}</h4>
               <p className="text-[15px] leading-[1.6] tone-soft mt-2">{p.body}</p>
             </div>

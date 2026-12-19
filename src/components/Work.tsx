@@ -14,7 +14,7 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
 
   return (
     <article
-      className={`tone tone-${project.tone} rounded-[28px] md:rounded-[32px] p-6 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-8 lg:gap-12 items-center`}
+      className={`tone tone-${project.tone} elevated rounded-[24px] md:rounded-[28px] p-6 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-[1fr_1.25fr] gap-8 lg:gap-12 items-center`}
     >
       <div>
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
@@ -68,14 +68,22 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
         aria-label={`Open ${project.name} case study`}
         className="block text-left cursor-zoom-in group"
       >
-        <div className="shot aspect-[16/10]">
-          <Image
-            src={cover.src}
-            alt={`${project.name}: ${cover.label}`}
-            fill
-            sizes="(min-width: 1024px) 600px, 100vw"
-            className="object-cover object-left-top"
-          />
+        <div className="frame">
+          <div className="frame-bar" aria-hidden>
+            <i />
+            <i />
+            <i />
+            <span className="frame-url">{project.url.replace("https://", "")}</span>
+          </div>
+          <div className="relative aspect-[16/10]">
+            <Image
+              src={cover.src}
+              alt={`${project.name}: ${cover.label}`}
+              fill
+              sizes="(min-width: 1024px) 600px, 100vw"
+              className="object-cover object-left-top"
+            />
+          </div>
         </div>
         <p className="mt-3 flex justify-between gap-4 text-[14px] tone-soft">
           <span>{cover.label}</span>

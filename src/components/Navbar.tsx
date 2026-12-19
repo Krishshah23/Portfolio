@@ -43,7 +43,7 @@ export default function Navbar() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 bg-bg border-b border-rule">
+    <header className="sticky top-0 z-50 glass border-b border-rule">
       <div className="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
         <a href="#" className="display text-[20px]">
           Krish Shah
