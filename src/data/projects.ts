@@ -174,10 +174,12 @@ export const projects: Project[] = [
       "Interviews saved as UTC midnight but shown in local time landed a day early for anyone west of UTC. A date without a time is a calendar day, not a moment, so that's how it's stored and shown, and the client tests run in a US timezone to catch it.",
     tech: ["React", "Vite", "Tailwind CSS", "TanStack Query", "Node.js", "Express", "MongoDB", "Zod", "Claude API", "Vitest", "GitHub Actions"],
     screenshots: [
-      { src: "/projects/intervyuh/dashboard.png", label: "Dashboard", caption: "Stats, recent interviews and checklist (demo data)" },
-      { src: "/projects/intervyuh/insights.png", label: "Insights", caption: "Trend chart and recurring weaknesses (demo data)" },
-      { src: "/projects/intervyuh/interviews.png", label: "Interview history", caption: "Search, filter, sort and CSV export (demo data)" },
-      { src: "/projects/intervyuh/add-interview.png", label: "Log an interview", caption: "Details plus a focused reflection section" },
+      { src: "/projects/intervyuh/dashboard-overview.png", label: "Dashboard", caption: "Upcoming rounds, recent interviews and your current focus (demo data)" },
+      { src: "/projects/intervyuh/prep-page.png", label: "Prep page", caption: "Questions to prepare, a checklist and lessons from past rounds (demo data)" },
+      { src: "/projects/intervyuh/applications.png", label: "Applications", caption: "Each company and role as a pipeline (demo data)" },
+      { src: "/projects/intervyuh/application.png", label: "Application", caption: "Rounds so far and the job description (demo data)" },
+      { src: "/projects/intervyuh/question-bank.png", label: "Question bank", caption: "Spaced-repetition review of questions you couldn't answer (demo data)" },
+      { src: "/projects/intervyuh/insights-overview.png", label: "Insights", caption: "Performance trend, averages by round type and current focus (demo data)" },
     ],
     caseStudy: {
       architecture: [
