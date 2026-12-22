@@ -1,10 +1,9 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { bindTriangle, buildProgram, drawTarget, loadBitmap, MAPS, uploadTexture, type Program } from "./gl";
+import { bindTriangle, buildProgram, drawTarget, loadBitmap, MAPS, settleHero, shown, uploadTexture, type Program } from "./gl";
 import { FINISH, SCENE, SHADOW } from "./shader";
 
-export type SceneState = "pending" | "live" | "static";
 export type Bowl = { x: number; y: number; size: number; picture: string };
 
 const REST = { x: -0.34, y: -0.46, z: 0.66 }; // where the lamp hangs when nobody moves it
@@ -29,13 +28,15 @@ async function foodAtlas(bowls: Bowl[]) {
 /**
  * Draws the hero's table behind its contents: the parent supplies the layout
  * (`.k-thali` is where the plate goes, `.k-hero-text` is what must stay readable)
- * and this fills it in. The light comes up once, then the lamp follows the mouse;
- * on touch screens it moves with the scroll.
+ * and this fills it in. Until it's ready, and if it never is, the page shows a
+ * photograph of the same scene (Thali.tsx); this starts out looking just like it,
+ * so nobody sees the change. Then the lamp follows the mouse; on touch screens it
+ * moves with the scroll.
  *
  * The lit table is only redrawn while something on it moves: a little softer on
  * slow machines, and then once more, sharp, when it comes to rest.
  */
-export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState: (s: SceneState) => void }) {
+export default function TableCanvas({ bowls, onLive }: { bowls: Bowl[]; onLive: (live: boolean) => void }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -54,10 +55,13 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
     const fail = (e: unknown) => {
       if (dead) return;
       if (process.env.NODE_ENV === "development") console.warn("Table scene:", e);
-      onState("static");
+      onLive(false);
+      settleHero();
     };
 
     const start = async () => {
+      await shown(hero.querySelector<HTMLImageElement>(".k-still img"));
+      if (dead) return;
       const gl = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });
       if (!gl) throw new Error("WebGL 2 is not available");
       const [color, shape, tableColor, tableShape, food] = await Promise.all([
@@ -69,7 +73,8 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
       ]);
       if (dead) return;
 
-      const shadow = buildProgram(gl, SHADOW), scene = buildProgram(gl, SCENE), finish = buildProgram(gl, FINISH);
+      const [shadow, scene, finish] = await Promise.all([SHADOW, SCENE, FINISH].map((s) => buildProgram(gl, s)));
+      if (dead) return;
       const maps = [
         ["tColor", color, false], ["tShape", shape, false], ["tTableColor", tableColor, true], ["tTableShape", tableShape, true], ["tFood", food, false],
       ] as const;
@@ -120,8 +125,7 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
       /* ── The lamp ── */
       let target: { x: number; y: number } | null = null; // the mouse, in thali units
       const pos = { x: REST.x, y: REST.y }, lean = { x: 0, y: 0 };
-      let power = still.matches ? 1 : 0;
-      let steam = 0, time = 0, last = 0, active = 0;
+      let steam = 0, time = 0, last = 0, active = -99; // steam rises once the mouse comes by
       let used = 1;
       let stale = true; // the picture no longer matches the lamp
       let crisp = false; // and it was drawn at full sharpness
@@ -144,7 +148,6 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
           gl.uniform3f(p.at("uLamp"), pos.x, pos.y, REST.z);
           gl.uniform2f(p.at("uView"), lean.x, lean.y);
           if (p === scene) {
-            gl.uniform1f(p.at("uPower"), power);
             gl.uniform1f(p.at("uShadow"), w2 / Math.ceil(canvas.width / 2));
             gl.uniform2fv(p.at("uRipple"), touched.flatMap((s) => [time - s, time - s < RIPPLE_FOR ? 1 : 0]));
           }
@@ -166,7 +169,7 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
 
       let visible = true, frozen = false, slow = 0;
       const drawStill = () => {
-        power = 1; steam = 0.6;
+        steam = 0;
         pos.x = REST.x; pos.y = REST.y; lean.x = lean.y = 0;
         if (stale || !crisp) drawTable(sharp);
         show();
@@ -178,7 +181,7 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
         last = now;
         time += dt;
 
-        // Up from the dark once, then towards wherever the mouse is
+        // Towards wherever the mouse is
         const scroll = target ? 0 : Math.min(1, Math.max(0, scrollY / Math.max(1, high)));
         const to = target ?? { x: REST.x, y: REST.y + scroll * 1.5 };
         const ease = 1 - Math.exp(-dt * 7);
@@ -188,9 +191,8 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
         pos.y += (to.y - pos.y) * ease;
         lean.x += (lx - lean.x) * ease * 0.7;
         lean.y += (ly - lean.y) * ease * 0.7;
-        power = Math.min(1, power + dt / 0.9);
 
-        const moves = off > 0.004 || power < 1 || touched.some((t) => time - t < RIPPLE_FOR);
+        const moves = off > 0.004 || touched.some((t) => time - t < RIPPLE_FOR);
         if (moves) {
           // A machine that can't keep up gets a softer picture while things move, never a stuttering one
           // (gaps near a second are the browser resting a covered window, not a slow machine)
@@ -260,19 +262,18 @@ export default function TableCanvas({ bowls, onState }: { bowls: Bowl[]; onState
       started = true;
       io.observe(hero);
       for (const el of [hero, plate, text]) ro.observe(el);
-      onState("live");
+      drawStill(); // the first picture is up before the canvas shows
+      onLive(true);
+      settleHero();
     };
 
-    // On a slow connection, show the plain picture meanwhile; the scene takes over once it's ready.
-    const late = setTimeout(() => { if (!started) onState("static"); }, 4000);
-    cleanups.push(() => clearTimeout(late));
     start().catch(fail);
     return () => {
       dead = true;
       cancelAnimationFrame(raf);
       cleanups.forEach((f) => f());
     };
-  }, [bowls, onState]);
+  }, [bowls, onLive]);
 
   return <canvas ref={ref} className="k-table" aria-hidden />;
 }

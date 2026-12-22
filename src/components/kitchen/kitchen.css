@@ -31,7 +31,7 @@
   isolation: isolate;
   overflow-x: clip;
   color-scheme: dark;
-  background: var(--bg);
+  background: var(--bg) url(/kitchen/table/floor.avif) center top / 1400px;
   color: var(--ink);
   min-height: 100vh;
   font-family: var(--font-figtree), system-ui, sans-serif;
@@ -52,8 +52,8 @@
 }
 
 html:has(.kitchen) { background: #0d0c0e; color-scheme: dark; }
-html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
-@media (min-width: 768px) { html:has(.kitchen) { scroll-padding-top: 128px; } }
+html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 62px; }
+@media (min-width: 768px) { html:has(.kitchen) { scroll-padding-top: 74px; } }
 /* Keep focused fields clear of the phone cart bar */
 @media (max-width: 1023.98px) { html:has(.kitchen) { scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom)); } }
 
@@ -63,7 +63,7 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
 .kitchen h1, .kitchen h2, .kitchen h3, .kitchen h4 { text-wrap: balance; }
 .kitchen p, .kitchen li, .kitchen dd { text-wrap: pretty; }
 
-/* The stone, fixed behind everything; and whatever is drawn on it (table/Lit.tsx) */
+/* The stone under the lamp, fixed behind everything and laid over the plain background image of it; and whatever is drawn on it (table/Lit.tsx) */
 .k-floor { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; opacity: 0; transition: opacity 400ms; }
 .k-floor[data-lit] { opacity: 1; }
 .k-lit { position: absolute; z-index: 1; max-width: none; pointer-events: none; }
@@ -181,20 +181,6 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
 .k-mark--sm[data-status="waking"]::after { border-width: 1.25px; }
 .k-mark--sm[data-status="down"]::after { width: 6px; height: 2px; }
 
-/* ───────────────────────────── App bar ───────────────────────────── */
-
-.k-appbar { position: sticky; top: 0; z-index: 40; background: #0f0e10; border-bottom: 1px solid var(--rule); }
-.k-appbar-in { height: 56px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-@media (min-width: 768px) { .k-appbar-in { height: 64px; } }
-.k-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  font: 600 18px/1 var(--font-heading), Georgia, serif;
-  letter-spacing: -0.01em;
-}
-
 /* ───────────────────────────── Restaurant header ───────────────────────────── */
 
 /*
@@ -207,22 +193,38 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
   --gold-hover: var(--brand-hover);
   --on-gold: var(--on-brand);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   color: #fff;
-  background: radial-gradient(90% 100% at 70% 45%, #1c1a1c 0%, #100f11 60%, #0a090b 100%);
+  /* Both the photograph and the live scene run out into the page's stone */
+  --run-out: linear-gradient(#000 calc(100% - 130px), transparent);
 }
-.k-table { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
-.k-hero[data-scene="live"] .k-table { opacity: 1; }
-/* The hero's stone runs out into the page's */
-.k-hero[data-scene="live"] { background: none; }
-.k-hero[data-scene="live"] .k-table { mask-image: linear-gradient(#000 calc(100% - 130px), transparent); }
+.k-table { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; mask-image: var(--run-out); transition: opacity 400ms; }
+.k-hero[data-live] .k-table { opacity: 1; }
+/*
+ * The photograph of that scene, there from the first paint. It lies around the
+ * plate just where the canvas draws the same things: scripts/table/still.js has
+ * its edges, in plate widths from the plate's centre. The canvas covers all this.
+ */
+.k-still { position: absolute; z-index: -2; left: -50%; top: -20%; width: 200%; pointer-events: none; }
+/* The background is the same photograph 56px wide, inline, so the thali is there before the real one arrives */
+.k-still img { display: block; width: 100%; max-width: none; aspect-ratio: 1120 / 924; background: url("data:image/webp;base64,UklGRjYCAABXRUJQVlA4ICoCAAAwCwCdASo4AC4APrVInUmnJCKhLUto4BaJbACsNCVJFcBtjrtZ3oNfnri5cWl0aDDuHTyD4EU2OyIGg6rX8hBJ0zXaSRkbEWX6mLzLx743o+9VRSbhXni5VPjjmVB+qCz3AAD+8N+sF+/L4UDBvW1Q1BbU6PJlPklszrpH5owdbSm1w7gAfdsPKz3mIZi/D11iosgOfzACRzT1CaFVSL6vRb8KjgA965W4uXw8YKTN4qD4lbWcCC//Cp3L9/LEZGx7/1dO7bei+tHofdcJTgki3E8X2X3jfPLMQlrQKxFTk2oO3HJiXARMJvp9UzP+WpT8CU+crxGd+9jcp6n+qqMGp9sbbVjN3ZjuvdVT4LhbcgUqnANFPMPH2rgYuSavr3NX1htthsHunDXUOTGL8Gy40rDszd4VYqjgn7aAIZzw3aBXFNVKrrivD54cB1aTv9PtqiU6UmKAebGEGzZ6NH4hsqaTYU4LnfgTNk/r9xVp+qf44UyfNvP2LppyxdnPZPF+KSGpGubKcWA0m01X5HI/Aq6+HWDyV5ErlY6yQcoAkVt/CUVsIjnbgXSTnI72RUVwLp0mC/Gpocz2hssv55ttNq26CFLeyoleJWoSyOhMZMy2jhVUiDpnNjFKta4XSvg3RaptowL51cHwRqFyzowuihlZcyOXjzmKTDuHZeWD+nfGGkamM7GQzilOcdlSpVS+379Q63GfZi8if+4qVGa+8X9wn1I7KAAAAA==") 0 0 / 100% 100%; mask-image: linear-gradient(#000 80%, transparent); }
+@media (min-width: 900px) {
+  .k-still { left: -160%; top: -35%; width: 335%; }
+  .k-still img { aspect-ratio: 2144 / 1152; background-image: url("data:image/webp;base64,UklGRjABAABXRUJQVlA4ICQBAADQBgCdASo4AB4APrVUoUwnJSMlLBVZmOAWiWQAyWEHbszHK92dcuQORSFHPavW7HyRR31AwYuqByM4XBiVQAAA/vricqLHIc6tUQQMh5ty7kpWNpRMrK2F+ffiQqDnBVF2yQ/y6mTeE2HNn1fxd84kpxm+R+wlkwJQECu+97An7jF6ZUcBlTJbeuaLlGx6z49aUOKXjkjULBlUn885wKzzc3qurYaVOMGMTfgTrE+z5a32kXoEICv8BhP6nH1EdBRpeW4nxwKOxRfgbfBD5/R/sqAS2LsDV+QdLjS5yBE+Z5JFKhpSlLoJ0I8VwAB7WbifEbHaFPUScQC2qat4cKVIY5VyW3VXLtg/7WTBDNWuG1EjvHI6e2VHwIHRSuW4UXZr1AAA"); mask-image: linear-gradient(90deg, transparent, #000 12% 92%, transparent); }
+}
+.k-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(70% 60% at 50% 50%, transparent 55%, rgba(5, 4, 6, 0.4) 100%); mask-image: var(--run-out); }
+/* The same quiet behind the words as the canvas keeps */
+.k-hero:not([data-live]) :is(.k-hero-text, .k-thali-foot) { position: relative; }
+.k-hero:not([data-live]) :is(.k-hero-text, .k-thali-foot)::before { content: ""; position: absolute; inset: -50px -40px; z-index: -1; background: rgba(6, 6, 7, 0.78); filter: blur(42px); }
+.k-hero:not([data-live]) .k-thali-foot::before { inset: -8px -20px; background: rgba(6, 6, 7, 0.5); filter: blur(16px); }
 .k-hero-in { position: relative; display: grid; gap: 30px; padding-block: 30px 76px; }
 @media (min-width: 900px) {
   .k-hero-in {
-    grid-template-columns: minmax(0, 1fr) clamp(380px, min(45vw, calc(100svh - 250px)), 600px);
+    grid-template-columns: minmax(0, 1fr) clamp(380px, min(45vw, calc(100svh - 230px)), 600px);
     align-items: center;
     gap: clamp(48px, 8vw, 110px);
-    min-height: min(calc(100svh - 64px), 860px);
+    min-height: min(100svh, 920px);
     padding-block: 48px 56px;
   }
 }
@@ -254,27 +256,14 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
 .k-btn-ghost { border: 1px solid rgba(255, 255, 255, 0.34); color: #fff; }
 .k-btn-ghost:hover { background: rgba(255, 255, 255, 0.08); }
 
-/* The thali: the scene draws the plate and the bowls' contents; the picture and .k-katori-food are its stand-ins */
 .k-thali-box { order: 0; justify-self: center; width: min(100%, 420px); container-type: inline-size; }
 @media (min-width: 900px) { .k-thali-box { width: 100%; } }
 .k-thali { position: relative; aspect-ratio: 1; border-radius: 50%; }
-.k-hero[data-scene="static"] .k-thali { box-shadow: 0 50px 70px -26px rgba(0, 0, 0, 0.8), 0 18px 30px -12px rgba(0, 0, 0, 0.55); }
-.k-hero[data-scene="pending"] .k-katori-name { visibility: hidden; }
 
 .k-katoris { position: absolute; inset: 0; }
 .k-katori-slot { position: absolute; aspect-ratio: 1; translate: -50% -50%; }
 .k-katori { position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; cursor: pointer; }
 .k-katori:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
-/* The app's picture lies below the bowl's lip, so the lip shades its upper left edge */
-.k-katori-food { position: absolute; inset: 8.5%; overflow: hidden; border-radius: 50%; background: #241c26; }
-.k-katori-food img { object-fit: cover; }
-.k-katori-food::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  box-shadow: inset 5px 7px 10px -2px rgba(20, 8, 0, 0.55), inset 0 0 0 1px rgba(40, 20, 0, 0.35);
-}
 .k-katori-name {
   position: absolute;
   z-index: 1;
@@ -336,15 +325,25 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
 
 .k-tabs {
   position: sticky;
-  top: 56px;
+  top: 0;
   z-index: 35;
   margin-top: 30px;
   background: #0f0e10;
   border-block: 1px solid var(--rule);
 }
-@media (min-width: 768px) { .k-tabs { top: 64px; } }
-.k-tabs-in { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.k-tabs-in::-webkit-scrollbar { display: none; }
+.k-tabs-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.k-tablist { display: flex; gap: 4px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.k-tablist::-webkit-scrollbar { display: none; }
+/* On phones the four sections need the whole width */
+.k-brand {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font: 600 18px/1 var(--font-heading), Georgia, serif;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 640px) { .k-brand { display: inline-flex; } .k-tablist { margin-right: -12px; } }
 .k-tab {
   flex: none;
   display: inline-flex;
@@ -357,12 +356,13 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
   color: var(--ink-3);
   transition: color 150ms, border-color 150ms;
 }
+@media (min-width: 768px) { .k-tab { height: 56px; } }
 .k-tab:hover { color: var(--ink); }
 .k-tab[aria-current="true"] { color: var(--brand-ink); border-bottom-color: var(--brand); }
 
 /* ───────────────────────────── Menu ───────────────────────────── */
 
-.k-menu { padding-top: 48px; }
+.k-menu { padding-top: 48px; scroll-margin-top: -16px; } /* it starts right under the tabs, so a jump here must bring them all the way up */
 .k-menu-head { display: grid; gap: 18px; }
 @media (min-width: 768px) { .k-menu-head { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); align-items: end; } }
 
@@ -467,7 +467,7 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 116px; }
 /* ───────────────────────────── Cart ───────────────────────────── */
 
 .k-cart { display: none; }
-@media (min-width: 1024px) { .k-cart { display: block; position: sticky; top: 148px; } }
+@media (min-width: 1024px) { .k-cart { display: block; position: sticky; top: 92px; } }
 .k-cart .k-slip { padding: 22px 22px calc(var(--zig) + 20px); }
 .k-cart-title { text-align: center; font: 600 22px/1.2 var(--font-heading), Georgia, serif; letter-spacing: -0.01em; }
 .k-cart-empty { display: grid; justify-items: center; gap: 10px; padding: 22px 8px 6px; text-align: center; font-size: 14px; line-height: 1.5; color: var(--ink-3); }

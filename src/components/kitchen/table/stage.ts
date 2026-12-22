@@ -1,5 +1,5 @@
 import { SHARED } from "./glsl";
-import { bindTriangle, buildProgram, loadBitmap, MAPS, uploadTexture } from "./gl";
+import { bindTriangle, buildProgram, heroSettled, loadBitmap, MAPS, uploadTexture } from "./gl";
 
 /*
  * Everything below the hero lies on the same stone under one lamp. This draws it:
@@ -48,10 +48,9 @@ uniform vec3 uLamp;
 uniform sampler2D tStone, tStoneShape;
 void main() {
   vec2 view = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uScale, size = uRes / uScale;
-  const float turn = 0.3; float c = cos(turn), s = sin(turn);
-  vec2 uv = mat2(c, s, -s, c) * (view + uScroll) / 1400.0;
+  vec2 uv = (view + uScroll - vec2(size.x * 0.5 - 700.0, 0.0)) / 1400.0; // laid exactly like the background image it replaces (.kitchen)
   vec3 shape = texture(tStoneShape, uv).rgb;
-  vec3 N = vec3(mat2(c, -s, s, c) * (shape.xy * 2.0 - 1.0), 0.0); N.z = sqrt(max(1.0 - dot(N.xy, N.xy), 0.02));
+  vec3 N = vec3(shape.xy * 2.0 - 1.0, 0.0); N.z = sqrt(max(1.0 - dot(N.xy, N.xy), 0.02));
   vec3 toLamp = uLamp - vec3(view, 0.0), L = normalize(toLamp);
   float lamp = 1.0 / (1.0 + dot(toLamp.xy, toLamp.xy) / 270000.0);
   float wrap = max((dot(N, L) + 0.22) / 1.22, 0.0), toward = max(dot(reflect(vec3(0.0, 0.0, -1.0), N), L), 0.0), gloss = shape.b * 0.7;
@@ -271,11 +270,13 @@ function listen(f: () => void) {
 
 /** Draws the stone on `canvas`, which fills the window. `scrolled` says how far the page on it has moved. */
 export async function layFloor(canvas: HTMLCanvasElement, scrolled: () => number, signal: AbortSignal) {
+  await heroSettled;
+  if (signal.aborted) return;
   const gl = canvas.getContext("webgl2", { alpha: false, antialias: false });
   if (!gl) return;
   const [stone, shape] = await Promise.all([loadBitmap(`${MAPS}/stone-color.avif`), loadBitmap(`${MAPS}/stone-shape.avif`)]);
-  if (signal.aborted) return;
-  const program = buildProgram(gl, FLOOR);
+  const program = await buildProgram(gl, FLOOR);
+  if (signal.aborted) return program.dispose();
   const undo = [bindTriangle(gl), uploadTexture(gl, 0, stone, true), uploadTexture(gl, 1, shape, true), program.dispose];
   program.use();
   gl.uniform1i(program.at("tStone"), 0);
@@ -311,11 +312,12 @@ export async function layFloor(canvas: HTMLCanvasElement, scrolled: () => number
 let engine: Promise<Engine> | null = null;
 
 async function start(): Promise<Engine> {
+  await heroSettled;
   const source = document.createElement("canvas");
   const gl = source.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) throw new Error("WebGL 2 is not available");
   const maps = await Promise.all(["props-color", "props-shape", "dabba-color", "dabba-shape"].map((m) => loadBitmap(`${MAPS}/${m}.avif`)));
-  const program = buildProgram(gl, PIECE);
+  const program = await buildProgram(gl, PIECE);
   bindTriangle(gl);
   maps.forEach((m, i) => uploadTexture(gl, i, m));
   program.use();
@@ -364,6 +366,16 @@ async function start(): Promise<Engine> {
     piece.box.dataset.lit = "";
   };
 
+  // Every piece is drawn once up front, one a frame, so none is still plain brass when it scrolls into view
+  const fresh = new Set<Piece>();
+  const prepare = () => {
+    const [piece] = fresh;
+    if (!piece) return;
+    fresh.delete(piece);
+    draw(piece);
+    if (fresh.size) requestAnimationFrame(prepare);
+  };
+
   let off = () => {};
   const io = new IntersectionObserver((entries) => {
     for (const e of entries) {
@@ -386,11 +398,14 @@ async function start(): Promise<Engine> {
       if (!ctx || lost) return () => {};
       if (pieces.size === 0) off = listen(() => near.forEach(draw));
       pieces.set(piece, { ctx, ...read(piece) });
+      if (fresh.size === 0) requestAnimationFrame(prepare);
+      fresh.add(piece);
       io.observe(piece.canvas);
       ro.observe(piece.box);
       return () => {
         pieces.delete(piece);
         near.delete(piece);
+        fresh.delete(piece);
         io.unobserve(piece.canvas);
         ro.unobserve(piece.box);
         delete piece.box.dataset.lit;

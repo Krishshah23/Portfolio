@@ -2,6 +2,21 @@ import { VERTEX } from "./glsl";
 
 export const MAPS = "/kitchen/table";
 
+let settle = () => {};
+/** Once the hero has its picture, or can't have one. What's below waits for this, so it doesn't compete for the network. */
+export const heroSettled = new Promise<void>((resolve) => { settle = resolve; });
+export const settleHero = () => settle();
+
+/**
+ * Once this picture is on screen. Waking the graphics card can hold the page up for
+ * a second, so that has to wait until there's something to look at.
+ */
+export async function shown(picture: HTMLImageElement | null | undefined) {
+  await picture?.decode().catch(() => {}); // a picture that won't load is no reason to wait
+  await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  await new Promise((resolve) => setTimeout(resolve));
+}
+
 export const loadBitmap = async (src: string) => {
   const res = await fetch(src);
   if (!res.ok) throw new Error(`${src}: ${res.status}`);
@@ -11,7 +26,8 @@ export const loadBitmap = async (src: string) => {
 export type Program = { use: () => void; at: (name: string) => WebGLUniformLocation | null; dispose: () => void };
 
 /** A fragment shader that fills whatever it's drawn on. */
-export function buildProgram(gl: WebGL2RenderingContext, fragment: string): Program {
+/** Compiles in the background where the browser can, so the page keeps answering meanwhile. */
+export async function buildProgram(gl: WebGL2RenderingContext, fragment: string): Promise<Program> {
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, fragment]] as const) {
     const s = gl.createShader(type);
@@ -23,6 +39,10 @@ export function buildProgram(gl: WebGL2RenderingContext, fragment: string): Prog
   }
   gl.bindAttribLocation(program, 0, "a");
   gl.linkProgram(program);
+  const later = gl.getExtension("KHR_parallel_shader_compile");
+  while (later && !gl.isContextLost() && !gl.getProgramParameter(program, later.COMPLETION_STATUS_KHR)) {
+    await new Promise((resolve) => setTimeout(resolve, 12));
+  }
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
     const logs = (gl.getAttachedShaders(program) ?? []).map((s) => gl.getShaderInfoLog(s)).join("\n");
     throw new Error(logs || gl.getProgramInfoLog(program) || "shader link failed");

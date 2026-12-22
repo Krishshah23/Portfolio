@@ -122,7 +122,7 @@ export const dishUrls = dishes.map((d) => d.url);
 
 /*
  * Where each katori sits, as percentages of the thali, clockwise from the top.
- * The bowls themselves are part of the rendered plate (public/kitchen/thali.webp),
+ * The bowls themselves are part of the rendered plate (public/kitchen/table/scene-*),
  * so these numbers must match it: moving a bowl means rendering the plate again.
  */
 export const thaliLayout = [

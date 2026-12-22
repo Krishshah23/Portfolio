@@ -33,7 +33,7 @@ Almost all text lives in two data files; the components only lay it out.
 1. Put screenshots in `public/projects/<slug>/` (1440×900 works well; the first one is the cover).
 2. Append an entry to `projects` in `src/data/projects.ts` and pick a `tone` for its colour. Order in the array is order on the page.
 3. For the kitchen, add its one-liner, pictures (`tile.jpg`, `katori.jpg`) and a bowl in `src/data/kitchen.ts`.
-   A new bowl also means rendering the thali again: `scripts/table/scene.py`.
+   A new bowl also means rendering the thali again: `scripts/table/scene.py`, then `still.js`.
 4. On the classic page it appears by itself in the work list, the live-status line and the footer.
 
 When the résumé changes, update `public/Krish_Shah_Resume.pdf` and keep dates, metrics and
@@ -42,8 +42,9 @@ descriptions in the data files in sync with it.
 ## Pages
 
 - `/` is Krish's Kitchen, the portfolio as a restaurant's table: `src/app/page.tsx` → `src/components/kitchen/`.
-  The stone, brass and spices are lit live with plain WebGL2 (`kitchen/table/`), with CSS stand-ins when that
-  isn't available. Their maps in `public/kitchen/table/` are made by `scripts/table/`.
+  The stone, brass and spices are lit live with plain WebGL2 (`kitchen/table/`). A photograph of the thali
+  (`still-*`) shows first, and stays if WebGL isn't available; the rest has CSS stand-ins. All the pictures are in
+  `public/kitchen/table/`, made by `scripts/table/`.
 - `/classic` is the earlier homepage, linked from the footer and kept out of search:
   `Hero` · `Work` (+ `ProjectDialog`) · `About` · `Notes` · `Contact`.
 

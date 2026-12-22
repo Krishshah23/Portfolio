@@ -21,7 +21,7 @@ import OrderSlip from "./OrderSlip";
 import { plural, preloadShot, price, serveLine, service, serviceWord, tally } from "./status";
 import Pantry from "./Pantry";
 import { Floor, Lit } from "./table/Lit";
-import TableCanvas, { type SceneState } from "./table/TableCanvas";
+import TableCanvas from "./table/TableCanvas";
 import type { Garnish } from "./table/stage";
 import Thali, { bowls } from "./Thali";
 import { garnishFor, PlatedTray } from "./Tray";
@@ -129,7 +129,6 @@ function KitchenPage() {
       {/* An open dish has the table to itself: the page is cleared away, and out of reach, until it closes. */}
       <div inert={open !== null} className="k-page" data-away={open ? "" : undefined}>
         <a href="#menu" className="k-skip">Skip to the menu</a>
-        <AppBar />
 
         <main id="main">
           <Restaurant onOpen={openDish} />
@@ -159,41 +158,20 @@ function KitchenPage() {
   );
 }
 
-/* ───────────────────────────── App bar and restaurant header ───────────────────────────── */
-
-function AppBar() {
-  return (
-    <header className="k-appbar">
-      <div className="k-wrap k-appbar-in">
-        <a href="#top" className="k-brand">
-          <ThaliMark size={26} />
-          Krish’s Kitchen
-        </a>
-      </div>
-    </header>
-  );
-}
+/* ───────────────────────────── The hero ───────────────────────────── */
 
 /** The bowls as the table scene needs them; it reloads if this changes, so it lives outside the component. */
 const tableBowls = bowls.map(({ x, y, size, dish }) => ({ x, y, size, picture: dish.plating.bowl }));
 
-/** Without JavaScript there's no scene and no fallback swap, so plain CSS lays the thali. */
-const noScriptThali =
-  ".k-thali{background:url(/kitchen/thali.webp) center/cover}.k-hero .k-katori-name{visibility:visible!important}" +
-  bowls.map(({ dish }, i) => `.k-katori-slot:nth-child(${i + 1}) .k-katori{padding:8.5%;background:url(${dish.plating.bowl}) center/cover content-box;border-radius:50%}`).join("");
-
 function Restaurant({ onOpen }: { onOpen: (d: Dish) => void }) {
   const svc = service(tally(useAllStatus(), dishUrls));
   const now = experience.find((r) => r.current);
-  const [scene, setScene] = useState<SceneState>("pending");
+  const [live, setLive] = useState(false);
 
   return (
     <section id="top" aria-labelledby="kitchen-title">
-      <div className="k-hero" data-scene={scene}>
-        <noscript>
-          <style>{noScriptThali}</style>
-        </noscript>
-        <TableCanvas bowls={tableBowls} onState={setScene} />
+      <div className="k-hero" data-live={live ? "" : undefined}>
+        <TableCanvas bowls={tableBowls} onLive={setLive} />
         <div className="k-wrap k-hero-in">
           <div className="k-hero-text">
             <h1 id="kitchen-title" className="k-name">Krish’s Kitchen</h1>
@@ -220,7 +198,7 @@ function Restaurant({ onOpen }: { onOpen: (d: Dish) => void }) {
               <a href="#order" className="k-btn k-btn-ghost">Place a custom order</a>
             </div>
           </div>
-          <Thali onOpen={onOpen} still={scene === "static"} />
+          <Thali onOpen={onOpen} />
         </div>
       </div>
 
@@ -257,15 +235,25 @@ function Restaurant({ onOpen }: { onOpen: (d: Dish) => void }) {
   );
 }
 
+/**
+ * The page's only header. The hero already says whose kitchen this is, so there's
+ * nothing above it; this follows it down the page and then stays at the top.
+ */
 function Tabs({ active }: { active: string | null }) {
   return (
     <nav aria-label="Page" className="k-tabs">
       <div className="k-wrap k-tabs-in">
-        {tabs.map((t) => (
-          <a key={t.id} href={`#${t.id}`} className="k-tab" aria-current={active === t.id ? "true" : undefined}>
-            {t.label}
-          </a>
-        ))}
+        <a href="#top" className="k-brand" aria-label="Krish’s Kitchen, back to the top">
+          <ThaliMark size={24} />
+          Krish’s Kitchen
+        </a>
+        <div className="k-tablist">
+          {tabs.map((t) => (
+            <a key={t.id} href={`#${t.id}`} className="k-tab" aria-current={active === t.id ? "true" : undefined}>
+              {t.label}
+            </a>
+          ))}
+        </div>
       </div>
     </nav>
   );

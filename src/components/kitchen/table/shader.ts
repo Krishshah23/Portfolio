@@ -63,7 +63,6 @@ void main() {
 export const SCENE = HEAD + SHARED + TABLE + `
 out vec4 outColor;
 
-uniform float uPower;    // 0 off to 1 on
 uniform float uShadow;   // how much of the shadow picture is in use
 uniform vec4 uText;      // the text block, kept dim enough to read on: centre, half size
 uniform vec4 uNote;      // the same for the line under the thali
@@ -119,9 +118,8 @@ void main() {
   N.z = sqrt(max(1.0 - dot(N.xy, N.xy), 0.02)); N = normalize(N);
 
   vec3 P = vec3(q, h), toLamp = uLamp - P, L = normalize(toLamp);
-  float falloff = 1.0 / (1.0 + dot(toLamp.xy, toLamp.xy) * 2.1);
+  float lamp = 1.0 / (1.0 + dot(toLamp.xy, toLamp.xy) * 2.1);
   float vis = texture(tShadow, gl_FragCoord.xy / uRes * uShadow).r;
-  float lamp = uPower * falloff;
   vec3 V = normalize(vec3(-uView * 0.8, 1.0)), Rv = reflect(-V, N);
   float facing = dot(N, L), toward = max(dot(Rv, L), 0.0);
 
@@ -131,7 +129,7 @@ void main() {
   float exponent = exp2(3.0 + 7.0 * gloss);
   soft += LAMP * lamp * vis * gloss * gloss * pow(toward, exponent) * (1.2 + 3.0 * gloss) * occ;
   // The app pictures: lit gently, so the lamp neither bleaches them nor leaves them in the dark
-  vec3 picture = albedo * occ * (0.30 + mix(vec3(1.0), LAMP, 0.25) * (0.26 * uPower + 0.62 * lamp * wrap * mix(0.35, 1.0, vis)));
+  vec3 picture = albedo * occ * (0.30 + mix(vec3(1.0), LAMP, 0.25) * (0.26 + 0.62 * lamp * wrap * mix(0.35, 1.0, vis)));
   picture += LAMP * lamp * vis * pow(toward, 420.0) * 1.6;
   soft = mix(soft, picture, food);
 
