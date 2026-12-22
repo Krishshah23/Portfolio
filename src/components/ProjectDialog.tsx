@@ -122,23 +122,33 @@ export default function ProjectDialog({ project, onClose }: { project: Project; 
             <div className="px-6 py-10 sm:px-10 md:px-12 md:py-12 space-y-12">
               <Section title="Screenshots">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-6">
-                  {project.screenshots.map((s, i) => (
-                    <button
-                      key={s.src}
-                      type="button"
-                      onClick={() => setShot(i)}
-                      aria-label={`Enlarge ${s.label} screenshot`}
-                      className={`text-left cursor-zoom-in group ${i === 0 && project.screenshots.length % 2 === 1 ? "sm:col-span-2" : ""}`}
-                    >
-                      <div className="shot aspect-[16/10]">
-                        <Image src={s.src} alt={`${project.name} ${s.label}`} fill sizes="(min-width: 768px) 460px, 100vw" className="object-cover object-top" />
-                      </div>
-                      <p className="mt-2.5 text-[14px] leading-[1.5]">
-                        <span className="font-semibold text-text group-hover:underline underline-offset-2">{s.label}</span>
-                        {s.caption && <span className="text-text-secondary"> · {s.caption}</span>}
-                      </p>
-                    </button>
-                  ))}
+                  {project.screenshots.map((s, i) => {
+                    // With an odd count, the first one takes the full width.
+                    const wide = i === 0 && project.screenshots.length % 2 === 1;
+                    return (
+                      <button
+                        key={s.src}
+                        type="button"
+                        onClick={() => setShot(i)}
+                        aria-label={`Enlarge ${s.label} screenshot`}
+                        className={`text-left cursor-zoom-in group ${wide ? "sm:col-span-2" : ""}`}
+                      >
+                        <div className="shot">
+                          <Image
+                            src={s.src}
+                            alt={`${project.name} ${s.label}`}
+                            {...project.shotSize}
+                            sizes={wide ? "(min-width: 1024px) 930px, 100vw" : "(min-width: 768px) 460px, 100vw"}
+                            className="block w-full h-auto"
+                          />
+                        </div>
+                        <p className="mt-2.5 text-[14px] leading-[1.5]">
+                          <span className="font-semibold text-text group-hover:underline underline-offset-2">{s.label}</span>
+                          {s.caption && <span className="text-text-secondary"> · {s.caption}</span>}
+                        </p>
+                      </button>
+                    );
+                  })}
                 </div>
               </Section>
 

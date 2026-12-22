@@ -1,24 +1,7 @@
-import Navbar from "@/components/Navbar";
-import Hero from "@/components/Hero";
-import Work from "@/components/Work";
-import About from "@/components/About";
-import Notes from "@/components/Notes";
-import Contact from "@/components/Contact";
-import Footer from "@/components/Footer";
-import { StatusProvider } from "@/components/StatusProvider";
+import Kitchen from "@/components/kitchen/Kitchen";
+import "@/components/kitchen/kitchen.css";
 
+/** The homepage. Its title, description and share card are the site's defaults, in layout.tsx. */
 export default function Home() {
-  return (
-    <StatusProvider>
-      <Navbar />
-      <main>
-        <Hero />
-        <Work />
-        <About />
-        <Notes />
-        <Contact />
-      </main>
-      <Footer />
-    </StatusProvider>
-  );
+  return <Kitchen />;
 }

@@ -18,7 +18,7 @@ const figtree = Figtree({
   display: "swap",
 });
 
-// Only for domains and timings in the live projects panel
+// Only for domains and timings in the classic page's live projects panel
 const mono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["400", "500"],
@@ -27,15 +27,15 @@ const mono = JetBrains_Mono({
 });
 
 const SITE_URL = "https://www.kreesh.me";
-const TITLE = "Krish Shah · CS Student & Full-Stack Developer";
+const TITLE = "Krish Shah · CS Student & Product Engineer";
 const SHORT_DESC =
-  "Full-stack and applied ML projects: PathPilot AI, Sudoku Together, BrainBrew, Intervyuh and Crictalx. Product engineering intern at Scaffolded Edtech.";
+  "A portfolio served as a restaurant menu. Every dish is a live app: PathPilot AI, Sudoku Together, BrainBrew, Intervyuh, Crictalx and more.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description:
-    "B.Tech Computer Science student focused on full-stack development and applied machine learning. Built PathPilot AI, Sudoku Together, BrainBrew, Intervyuh and Crictalx, and delivered 30+ freelance projects. Currently a product engineering intern at Scaffolded Edtech.",
+    "Krish Shah’s portfolio, served as a restaurant menu. Every dish is a live app: PathPilot AI, Sudoku Together, BrainBrew, Intervyuh, Crictalx and more. CS student in Ahmedabad and product engineering intern at Scaffolded Edtech.",
   keywords: [
     "Krish Shah",
     "computer science student",

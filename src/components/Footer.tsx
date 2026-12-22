@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { liveSystems } from "@/data/projects";
 import { channels } from "@/data/site";
 
@@ -8,7 +9,7 @@ export default function Footer() {
         <div className="col-span-2 md:col-span-6">
           <p className="display text-[22px]">Krish Shah</p>
           <p className="text-[15px] text-text-secondary mt-1.5 max-w-[42ch]">
-            Built with Next.js and Tailwind CSS. Headings in Source Serif 4, text in Figtree.
+            CS student and product engineer in Ahmedabad. Open to internships, and projects alongside them.
           </p>
           <p className="text-[14px] text-text-muted mt-6">
             © {new Date().getFullYear()} Krish Shah ·{" "}
@@ -38,6 +39,9 @@ export default function Footer() {
                 </a>
               </li>
             ))}
+            <li>
+              <Link href="/" className="text-text-secondary hover:text-text">Krish’s Kitchen</Link>
+            </li>
           </ul>
         </div>
       </div>

@@ -10,9 +10,9 @@ const StatusCtx = createContext<{ status: Record<string, SystemStatus>; latency:
   latency: {},
 });
 
-/** Pings every live project once per page view and shares the result. */
-export function StatusProvider({ children }: { children: ReactNode }) {
-  const value = useSystemStatus(URLS);
+/** Pings every live project (or the given URLs) once per page view and shares the result. */
+export function StatusProvider({ children, urls = URLS }: { children: ReactNode; urls?: string[] }) {
+  const value = useSystemStatus(urls);
   return <StatusCtx.Provider value={value}>{children}</StatusCtx.Provider>;
 }
 

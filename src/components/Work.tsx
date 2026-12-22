@@ -75,15 +75,13 @@ function ProjectCard({ project, onOpen }: { project: Project; onOpen: () => void
             <i />
             <span className="frame-url">{project.url.replace("https://", "")}</span>
           </div>
-          <div className="relative aspect-[16/10]">
-            <Image
-              src={cover.src}
-              alt={`${project.name}: ${cover.label}`}
-              fill
-              sizes="(min-width: 1024px) 600px, 100vw"
-              className="object-cover object-left-top"
-            />
-          </div>
+          <Image
+            src={cover.src}
+            alt={`${project.name}: ${cover.label}`}
+            {...project.shotSize}
+            sizes="(min-width: 1024px) 600px, 100vw"
+            className="block w-full h-auto"
+          />
         </div>
         <p className="mt-3 flex justify-between gap-4 text-[14px] tone-soft">
           <span>{cover.label}</span>
