@@ -1,0 +1,40 @@
+{
+  "Languages": [
+    {"name": "Java", "tile": "#efe6d4", "x": 0.0, "y": -0.465, "half": 0.325, "turn": -9},
+    {"name": "Python", "tile": "#efe6d4", "x": 0.368, "y": 0.172, "half": 0.325, "turn": 7},
+    {"name": "JavaScript", "tile": "#f0cd18", "x": -0.368, "y": 0.173, "half": 0.325, "turn": 12}
+  ],
+  "Frontend": [
+    {"name": "React.js", "tile": "#1d2430", "x": -0.315, "y": -0.33, "half": 0.28, "turn": -6},
+    {"name": "HTML5", "tile": "#dd4b22", "x": 0.325, "y": -0.32, "half": 0.28, "turn": 10},
+    {"name": "CSS3", "tile": "#1b6fb5", "x": -0.325, "y": 0.29, "half": 0.28, "turn": -11},
+    {"name": "Tailwind CSS", "tile": "#0f9fbe", "x": 0.315, "y": 0.3, "half": 0.28, "turn": 5}
+  ],
+  "Backend": [
+    {"name": "Node.js", "tile": "#3b8239", "x": -0.315, "y": -0.33, "half": 0.28, "turn": -8},
+    {"name": "Express.js", "tile": "#efe6d4", "x": 0.325, "y": -0.32, "half": 0.28, "turn": 9},
+    {"name": "Flask", "tile": "#24262b", "x": -0.325, "y": 0.29, "half": 0.28, "turn": -5},
+    {"name": "Django", "tile": "#0d4c35", "x": 0.315, "y": 0.3, "half": 0.28, "turn": 8}
+  ],
+  "Databases": [
+    {"name": "MongoDB", "tile": "#0b2a33", "x": -0.385, "y": -0.04, "half": 0.355, "turn": -12},
+    {"name": "SQLite", "tile": "#1478bd", "x": 0.38, "y": 0.03, "half": 0.355, "turn": 6}
+  ],
+  "Machine Learning": [
+    {"name": "Scikit-learn", "tile": "#efe6d4", "x": 0.0, "y": -0.465, "half": 0.325, "turn": -7},
+    {"name": "CatBoost", "tile": "#f7c500", "x": 0.368, "y": 0.172, "half": 0.325, "turn": 11},
+    {"name": "SHAP", "tile": "#1e82dc", "x": -0.368, "y": 0.173, "half": 0.325, "turn": -4}
+  ],
+  "Other": [
+    {"name": "JWT", "tile": "#1b1b20", "x": 0.0, "y": -0.465, "half": 0.325, "turn": -10},
+    {"name": "Firebase Auth", "tile": "#d83a10", "x": 0.368, "y": 0.172, "half": 0.325, "turn": 8},
+    {"name": "Google Gemini API", "tile": "#efe6d4", "x": -0.368, "y": 0.173, "half": 0.325, "turn": 5}
+  ],
+  "Tools": [
+    {"name": "Git", "tile": "#e94e30", "x": 0.0, "y": -0.56, "half": 0.255, "turn": -9},
+    {"name": "GitHub", "tile": "#1b1a1c", "x": 0.514, "y": -0.187, "half": 0.255, "turn": 7},
+    {"name": "Postman", "tile": "#efe6d4", "x": 0.317, "y": 0.417, "half": 0.255, "turn": -6},
+    {"name": "VS Code", "tile": "#1677bd", "x": -0.317, "y": 0.417, "half": 0.255, "turn": 10},
+    {"name": "Vercel", "tile": "#111113", "x": -0.514, "y": -0.187, "half": 0.255, "turn": -5}
+  ]
+}

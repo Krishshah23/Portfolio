@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type MouseEvent } from "react";
 import { dishes } from "@/data/kitchen";
+import blocks from "@/data/pantryBlocks.json";
 import { stack } from "@/data/site";
 import { Lit } from "./table/Lit";
 
@@ -23,10 +24,23 @@ const dabbaLayout = [
 ].map(({ x, y }) => ({ left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` }));
 const groups = Object.entries(stack).slice(0, dabbaLayout.length);
 
-/** The stack as a masala dabba: a bowl for each kind of tool, and what's in it alongside. */
+/** The block under the mouse. They're part of the model too, so this knows them only by their place in the bowl. */
+function blockAt(group: string, e: MouseEvent<HTMLElement>) {
+  const box = e.currentTarget.getBoundingClientRect();
+  const x = ((e.clientX - box.left) / box.width) * 2 - 1, y = ((e.clientY - box.top) / box.height) * 2 - 1;
+  return (blocks as Record<string, Block[]>)[group]?.find((b) => Math.max(Math.abs(x - b.x), Math.abs(y - b.y)) < b.half * 1.08)?.name ?? null;
+}
+type Block = { name: string; x: number; y: number; half: number };
+
+/**
+ * The stack as a masala dabba: a bowl for each kind of tool, with the best known ones
+ * lying in it as blocks, and everything in it alongside. A block works like its chip
+ * in the list, which is there for the keyboard and screen readers.
+ */
 export default function Pantry({ onPick }: { onPick: (q: string) => void }) {
   const [chosen, setChosen] = useState<string | null>(null);
   const [near, setNear] = useState<string | null>(null);
+  const [block, setBlock] = useState<string | null>(null);
   const shown = near ?? chosen;
 
   return (
@@ -42,11 +56,17 @@ export default function Pantry({ onPick }: { onPick: (q: string) => void }) {
                     type="button"
                     className="k-dabba-bowl"
                     aria-pressed={chosen === group}
-                    onClick={() => setChosen(chosen === group ? null : group)}
+                    onClick={(e) => {
+                      const hit = e.detail > 0 ? blockAt(group, e) : null; // 0 is the keyboard
+                      const q = hit && ingredient(hit);
+                      if (q) onPick(q);
+                      else setChosen(chosen === group && !hit ? null : group);
+                    }}
                     onPointerEnter={(e) => e.pointerType === "mouse" && setNear(group)}
-                    onPointerLeave={() => setNear(null)}
+                    onPointerMove={(e) => e.pointerType === "mouse" && setBlock(blockAt(group, e))}
+                    onPointerLeave={() => { setNear(null); setBlock(null); }}
                   >
-                    <span className="k-katori-name">{sentence(group)}</span>
+                    <span className="k-katori-name">{(near === group && block) || sentence(group)}</span>
                   </button>
                 </li>
               ))}
@@ -65,12 +85,12 @@ export default function Pantry({ onPick }: { onPick: (q: string) => void }) {
                   {items.map((item) => {
                     const q = ingredient(item);
                     return q ? (
-                      <button key={item} type="button" onClick={() => onPick(q)} className="k-chip k-chip--link"
+                      <button key={item} type="button" onClick={() => onPick(q)} className="k-chip k-chip--link" data-near={block === item ? "" : undefined}
                         aria-label={`${item}: show the dishes made with it`}>
                         {item}
                       </button>
                     ) : (
-                      <span key={item} className="k-chip">{item}</span>
+                      <span key={item} className="k-chip" data-near={block === item ? "" : undefined}>{item}</span>
                     );
                   })}
                 </dd>

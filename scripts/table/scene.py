@@ -9,9 +9,14 @@ the hero's shader lights in real time (src/components/kitchen/table/).
 Run: py -3 scripts/table/scene.py <out-dir> [size] [scene|props|dabba]
   scene  the hero. The bowls must match `thaliLayout` in src/data/kitchen.ts.
   props  one spice or flower per cell, 4 x 4, for the rest of the page (cells: table/stage.ts)
-  dabba  the pantry's spice box. The bowls must match `dabbaLayout` in Pantry.tsx.
+  dabba  the pantry's spice box. The bowls must match `dabbaLayout` in Pantry.tsx. The
+         blocks on the spices come from src/data/pantryBlocks.json, in the order of the
+         pictures in logos.png: 6 to a row, colour and shape (alpha) of what's on top.
+         The logos are from Simple Icons, and CatBoost's and SHAP's from their repositories.
 """
+import json
 import sys
+from pathlib import Path
 import numpy as np
 from PIL import Image
 
@@ -307,6 +312,36 @@ elif MODE == "dabba":
     pile(4, 170, 0.024, pods(0.028))                            # cardamom
     pile(5, 620, 0.007, beads(0.0060, (0.040, 0.026, 0.020), 0.05, 0.42))  # mustard
     pile(6, 460, 0.012, seeds(0.0095, 0.0062, (0.60, 0.34, 0.085)))    # fenugreek
+
+    # Blocks like pieces of barfi, half sunk in the spices, each with a logo raised on top
+    HERE = Path(__file__).resolve().parent
+    logos, CELL = Image.open(HERE / "logos.png"), 192
+    linear = lambda c: np.where(c < 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+    def block(cx, cy, half, angle, tile, logo):
+        # Shrunk to the size it's drawn at first, so its edges stay clean
+        n = max(16, int(round(2 * half / PX * 1.5)))
+        a = np.asarray(logo.convert("RGBa").resize((n, n), Image.LANCZOS)).astype(np.float32) / 255
+        lean, side = (U(-0.13, 0.13), U(-0.13, 0.13)), linear(np.array([int(tile[i:i + 2], 16) / 255 for i in (1, 3, 5)]))
+        def f(x, y):
+            u, v = (x / half + 1) * n / 2 - 0.5, (y / half + 1) * n / 2 - 0.5
+            i, j = np.clip(v.astype(int), 0, n - 2), np.clip(u.astype(int), 0, n - 2)
+            fy, fx = np.clip(v - i, 0, 1)[..., None], np.clip(u - j, 0, 1)[..., None]
+            p = (a[i, j] * (1 - fx) + a[i, j + 1] * fx) * (1 - fy) + (a[i + 1, j] * (1 - fx) + a[i + 1, j + 1] * fx) * fy
+            ink = p[..., 3]
+            q = (np.abs(x / half) ** 5 + np.abs(y / half) ** 5) ** 0.2                 # a rounded square
+            e = np.clip((1 - q) / 0.24, 0, 1)
+            z = TOP + 0.016 + x * lean[0] + y * lean[1] - 0.0110 * (1 - np.sqrt(1 - (1 - e) ** 2)) + 0.0021 * ss(0.15, 0.85, ink)
+            rgb = linear(p[..., :3] / np.maximum(ink, 1e-3)[..., None])
+            rgb = side * (1 - ink[..., None]) + rgb * ink[..., None]
+            return z, np.moveaxis(rgb * 0.74, -1, 0), 0.40 - 0.08 * ink, q < 1
+        stamp(cx, cy, half * 1.45, f, angle)
+
+    data, nth = json.loads((HERE.parents[1] / "src/data/pantryBlocks.json").read_text()), 0
+    for k, blocks in zip((1, 2, 3, 4, 5, 6, 0), data.values()):
+        for b in blocks:
+            at = (nth % 6 * CELL, nth // 6 * CELL); nth += 1
+            block(cups[k][0] + b["x"] * CR, cups[k][1] + b["y"] * CR, b["half"] * CR, np.radians(b["turn"]), b["tile"], logos.crop((*at, at[0] + CELL, at[1] + CELL)))
 
 # ── Contact shading, then encode ───────────────────────────────────────────
 occ = np.ones_like(h)

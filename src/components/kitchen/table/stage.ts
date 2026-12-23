@@ -206,6 +206,9 @@ void main() {
 
 type Engine = { add: (p: Piece) => () => void };
 
+/** Raise it whenever the spice box is modelled again, here and in kitchen.css: browsers keep these maps for a day. */
+const DABBA = "?v=2";
+
 const DPR = () => Math.min(devicePixelRatio || 1, 1.75);
 
 /* ── The lamp, shared by the floor and every piece ── */
@@ -316,7 +319,7 @@ async function start(): Promise<Engine> {
   const source = document.createElement("canvas");
   const gl = source.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
   if (!gl) throw new Error("WebGL 2 is not available");
-  const maps = await Promise.all(["props-color", "props-shape", "dabba-color", "dabba-shape"].map((m) => loadBitmap(`${MAPS}/${m}.avif`)));
+  const maps = await Promise.all(["props-color.avif", "props-shape.avif", `dabba-color.avif${DABBA}`, `dabba-shape.avif${DABBA}`].map((m) => loadBitmap(`${MAPS}/${m}`)));
   const program = await buildProgram(gl, PIECE);
   bindTriangle(gl);
   maps.forEach((m, i) => uploadTexture(gl, i, m));
