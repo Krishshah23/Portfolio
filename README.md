@@ -49,6 +49,7 @@ descriptions in the data files in sync with it.
   `Hero` · `Work` (+ `ProjectDialog`) · `About` · `Notes` · `Contact`.
 
 Both are wrapped in `StatusProvider`, which pings every live project once per visit.
+`/api/status` then checks that the project sent a working page and not an error, which a browser can't see for another site.
 
 ## Design
 
