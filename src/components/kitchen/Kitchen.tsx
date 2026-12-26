@@ -174,7 +174,9 @@ function Restaurant({ onOpen }: { onOpen: (d: Dish) => void }) {
         <TableCanvas bowls={tableBowls} onLive={setLive} />
         <div className="k-wrap k-hero-in">
           <div className="k-hero-text">
-            <h1 id="kitchen-title" className="k-name">Krish’s Kitchen</h1>
+            <h1 id="kitchen-title" className="k-name">
+              Krish’s Kitchen <span className="k-byline">by Krish Shah</span>
+            </h1>
             <p className="k-cuisine">
               {cuisines.map((c, i) => (
                 <Fragment key={c}>
@@ -190,8 +192,8 @@ function Restaurant({ onOpen }: { onOpen: (d: Dish) => void }) {
               <span className="k-service" data-service={svc}>{serviceWord[svc]}</span>
             </p>
             <p className="k-lead">
-              Apps by Krish Shah, a CS student and product engineer. Every bowl on this thali is a live app, checked
-              from your browser as the page loaded. Tap one to see what’s in it.
+              I’m a CS student and product engineer. Every bowl on this thali is a live app, checked from your browser
+              as the page loaded. Tap one to see what’s in it.
             </p>
             <div className="k-rest-cta">
               <a href="#menu" className="k-btn k-btn-gold">See the menu</a>

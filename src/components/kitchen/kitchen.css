@@ -236,6 +236,8 @@ html:has(.kitchen) { scrollbar-gutter: stable; scroll-padding-top: 62px; }
 
 .k-name { font: 600 44px/1 var(--font-heading), Georgia, serif; letter-spacing: -0.03em; }
 @media (min-width: 900px) { .k-name { font-size: clamp(54px, 5.6vw, 78px); } }
+.k-byline { display: block; margin-top: 12px; font-size: 22px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: var(--gold); }
+@media (min-width: 900px) { .k-byline { margin-top: 14px; font-size: 26px; } }
 .k-cuisine { margin-top: 18px; font-size: 16px; line-height: 1.45; color: rgba(255, 255, 255, 0.92); }
 .k-where { margin-top: 4px; font-size: 14.5px; color: rgba(255, 255, 255, 0.78); }
 .k-dot { color: rgba(255, 255, 255, 0.45); }

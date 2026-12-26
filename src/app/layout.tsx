@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: TITLE,
   description:
-    "Krish Shah’s portfolio, served as a restaurant menu. Every dish is a live app: PathPilot AI, Sudoku Together, BrainBrew, Intervyuh, Crictalx and more. CS student in Ahmedabad and product engineering intern at Scaffolded Edtech.",
+    "Krish Shah is a CS student in Ahmedabad and a product engineering intern at Scaffolded Edtech. The portfolio is a restaurant menu where every dish is a live app: PathPilot AI, Sudoku Together, BrainBrew, Intervyuh, Crictalx and more.",
   keywords: [
     "Krish Shah",
     "computer science student",
@@ -47,6 +47,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  robots: { index: true, follow: true, "max-image-preview": "large" },
   openGraph: {
     title: TITLE,
     description: SHORT_DESC,
