@@ -48,6 +48,8 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   robots: { index: true, follow: true, "max-image-preview": "large" },
+  // Google Search Console: the site stops being verified if this is removed.
+  verification: { google: "X1v45YT0CBkXbxTnf-uHciGYYZjvZcD7RbZ6cY9k53A" },
   openGraph: {
     title: TITLE,
     description: SHORT_DESC,
