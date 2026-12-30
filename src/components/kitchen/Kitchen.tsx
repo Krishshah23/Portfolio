@@ -659,6 +659,11 @@ function Footer() {
             );
           })}
           <li>
+            <a href="https://automations.kreesh.me" target="_blank" rel="noopener" className="k-footlink">
+              WhatsApp automations
+            </a>
+          </li>
+          <li>
             <a href={RESUME_PATH} download className="k-footlink">Résumé (PDF)</a>
           </li>
           <li>
